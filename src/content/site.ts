@@ -338,6 +338,31 @@ const mobileApps: Source<Site["mobileApps"]> = [
     preview: { kind: "live", src: "/apps/task-manager", background: "#f5f7fb" },
   },
   {
+    id: "movie-discovery",
+    name: l("Movies", "Filma", "Filme"),
+    title: "Movie Discovery",
+    icon: { src: "/projects/movie-discovery/icon.png" },
+    tagline: l(
+      "Find films by category and read about them",
+      "Gjej filma sipas kategorisë dhe lexo për ta",
+      "Filme nach Kategorie finden und mehr darüber lesen",
+    ),
+    summary: l(
+      "Browse popular, current, top-rated and upcoming films from TMDB, search a list and open the details. Films you have already opened are saved on the device, so they appear at once the next time.",
+      "Shfleto filma nga TMDB: të njohurit, ata në kinema, më të vlerësuarit dhe ata që vijnë. Kërko në listë dhe hap detajet. Filmat që i ke hapur ruhen në pajisje, prandaj herën tjetër shfaqen menjëherë.",
+      "Beliebte, aktuelle, bestbewertete und kommende Filme von TMDB durchstöbern, in der Liste suchen und Details öffnen. Bereits geöffnete Filme werden auf dem Gerät gespeichert und erscheinen beim nächsten Mal sofort.",
+    ),
+    role: solo,
+    tech: ["React Native", "Expo", "TypeScript", "TanStack Query", "Redux Toolkit"],
+    links: [{ label: appCode, href: `${github}/movie-discovery-app` }],
+    previewNote: l(
+      "This is the app itself, running live in English. The films here are invented, so it works without the TMDB service.",
+      "Ky është vetë aplikacioni, që punon këtu në anglisht. Filmat janë të shpikur, prandaj punon pa shërbimin TMDB.",
+      "Das ist die App selbst, live und auf Englisch. Die Filme sind erfunden, daher läuft sie ohne den Dienst TMDB.",
+    ),
+    preview: { kind: "live", src: "/apps/movie-discovery", background: "#f2f2f2" },
+  },
+  {
     id: "arma-fix",
     name: "Arma-Fix",
     icon: { src: "/projects/arma-fix/icon.png" },
@@ -992,6 +1017,48 @@ const webApps: Source<Site["webApps"]> = [
     ],
     previewNote: l("The live site, in Albanian.", "Faqja e vërtetë.", "Die Live-Website, auf Albanisch."),
     preview: { kind: "live", src: "https://kosovo-leave-calculator.vercel.app" },
+  },
+  {
+    id: "spacex-explorer",
+    icon: "/projects/spacex-explorer/icon.png",
+    name: "SpaceX Explorer",
+    summary: l(
+      "Browse 205 SpaceX launches from 2006 to 2022. Search, filter and sort them, open a mission with its photos, rocket and launch site, and save favorites in the browser. Only the rows on screen are drawn, so long lists stay fast.",
+      "Shfleto 205 lëshime të SpaceX nga 2006 deri në 2022. Kërko, filtro dhe rendit, hap një mision me fotot, raketën dhe vendin e lëshimit, dhe ruaj të preferuarat në shfletues. Vizatohen vetëm rreshtat që shihen, prandaj edhe listat e gjata mbeten të shpejta.",
+      "205 SpaceX-Starts von 2006 bis 2022 durchstöbern. Suchen, filtern und sortieren, eine Mission mit Fotos, Rakete und Startplatz öffnen und Favoriten im Browser speichern. Nur die sichtbaren Zeilen werden gezeichnet, daher bleiben lange Listen schnell.",
+    ),
+    role: solo,
+    tech: ["Next.js", "React 19", "TypeScript", "TanStack Query", "Tailwind CSS"],
+    links: [{ label: code, href: `${github}/spacex-explorer` }],
+    previewNote: l(
+      "Pages of the site, in English. The launch data comes from the community SpaceX API. An independent project, not connected to SpaceX.",
+      "Pamje nga faqja, në anglisht. Të dhënat vijnë nga API-ja e komunitetit për SpaceX. Projekt i pavarur, pa lidhje me SpaceX.",
+      "Seiten der Website, auf Englisch. Die Startdaten stammen aus der SpaceX-API der Community. Ein unabhängiges Projekt ohne Verbindung zu SpaceX.",
+    ),
+    preview: {
+      kind: "pages",
+      address: "SpaceX Explorer",
+      pages: [
+        {
+          label: l("Launches", "Lëshimet", "Starts"),
+          src: "/projects/spacex-explorer/web-launches.webp",
+          alt: l(
+            "List of launches filtered by name and outcome, with photo, date and status",
+            "Lista e lëshimeve e filtruar sipas emrit dhe rezultatit, me foto, datë dhe status",
+            "Liste der Starts, gefiltert nach Name und Ergebnis, mit Foto, Datum und Status",
+          ),
+        },
+        {
+          label: l("Mission", "Misioni", "Mission"),
+          src: "/projects/spacex-explorer/web-mission.webp",
+          alt: l(
+            "Page of the Falcon Heavy Test Flight with its description, links and photos",
+            "Faqja e fluturimit provues të Falcon Heavy me përshkrim, lidhje dhe foto",
+            "Seite des Testflugs der Falcon Heavy mit Beschreibung, Links und Fotos",
+          ),
+        },
+      ],
+    },
   },
 ];
 
