@@ -1,9 +1,13 @@
+"use client";
+
 import { ArrowUpRight } from "lucide-react";
+import { useContent } from "@/content/context";
 import type { Link } from "@/content/types";
 
 const isExternal = (href: string) => /^https?:/.test(href);
 
 export function ExternalLink({ link, className = "" }: { link: Link; className?: string }) {
+  const { ui } = useContent();
   return (
     <a
       href={link.href}
@@ -14,7 +18,7 @@ export function ExternalLink({ link, className = "" }: { link: Link; className?:
       {isExternal(link.href) && (
         <>
           <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
-          <span className="sr-only">(opens in a new tab)</span>
+          <span className="sr-only">{ui.newTab}</span>
         </>
       )}
     </a>
@@ -32,10 +36,3 @@ export function LinkRow({ links, className = "" }: { links: Link[]; className?: 
     </ul>
   );
 }
-
-export const buttonStyles = {
-  primary:
-    "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 font-semibold text-on-accent transition-[filter] hover:brightness-[1.07] active:brightness-95",
-  secondary:
-    "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-ink px-6 font-semibold text-ink transition-colors hover:bg-ink hover:text-ground",
-};

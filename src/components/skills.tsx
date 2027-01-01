@@ -1,6 +1,6 @@
-import { skills } from "@/content/site";
+import type { Content } from "@/content";
 
-export function Skills() {
+export function Skills({ content: { skills } }: { content: Content }) {
   return (
     <dl className="grid gap-x-16 gap-y-8 md:grid-cols-2">
       {skills.map((group) => (

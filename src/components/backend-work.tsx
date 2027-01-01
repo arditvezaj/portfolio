@@ -1,6 +1,6 @@
 import { ApiWalkthrough } from "@/components/api/api-walkthrough";
 import { LinkRow } from "@/components/ui/links";
-import { backends } from "@/content/site";
+import type { Content } from "@/content";
 import type { Backend } from "@/content/types";
 
 function Decisions({ items, className }: { items: Backend["decisions"]; className?: string }) {
@@ -16,7 +16,7 @@ function Decisions({ items, className }: { items: Backend["decisions"]; classNam
   );
 }
 
-export function BackendWork() {
+export function BackendWork({ content: { backends } }: { content: Content }) {
   const [main, ...others] = backends;
   return (
     <>

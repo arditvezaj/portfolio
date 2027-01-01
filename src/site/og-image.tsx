@@ -1,12 +1,12 @@
+/* eslint-disable @next/next/no-img-element -- Satori draws this, not a browser. */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { mobileApps, person, seo } from "@/content/site";
+import { getContent } from "@/content";
+import type { Locale } from "@/i18n/locales";
 import { ridges } from "@/lib/landscape";
 
-export const alt = seo.title;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const ogSize = { width: 1200, height: 630 };
 
 // Satori can't read CSS variables, so the night colors are repeated here.
 const colors = ["#3b6a70", "#27525a", "#1b4048", "#122f37", "#0b2027"];
@@ -16,11 +16,14 @@ const landscape = (x: number, y: number, width: number, height: number) =>
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${width} ${height}" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2b3b"/><stop offset=".42" stop-color="#1f5b6b"/><stop offset=".7" stop-color="#e08a4a"/></linearGradient></defs><rect x="${x}" y="${y}" width="${width}" height="${height}" fill="url(#s)"/>${ridges.map((d, i) => `<path d="${d}" fill="${colors[i]}"/>`).join("")}</svg>`,
   ).toString("base64")}`;
 
-export default async function OpenGraphImage() {
+/** The picture shown when a link to the site is shared. */
+export async function ogImage(locale: Locale) {
+  const { mobileApps, person } = getContent(locale);
   const font = await readFile(join(process.cwd(), "src/assets/mona-sans-bold.ttf"));
 
   const icons = await Promise.all(
-    mobileApps.map(async ({ id, icon }) =>
+    // The phone is cut off at the bottom, so there is room for six.
+    mobileApps.slice(0, 6).map(async ({ id, icon }) =>
       "src" in icon
         ? { id, src: await iconData(icon.src), letters: "", background: "#fff" }
         : { id, src: "", ...icon },
@@ -126,7 +129,7 @@ export default async function OpenGraphImage() {
         </div>
       </div>
     </div>,
-    { ...size, fonts: [{ name: "Mona Sans", data: font, weight: 700 }] },
+    { ...ogSize, fonts: [{ name: "Mona Sans", data: font, weight: 700 }] },
   );
 }
 

@@ -2,6 +2,8 @@
 
 import { ArrowLeft } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useContent } from "@/content/context";
+import { fill } from "@/content/ui";
 import { useMediaQuery } from "@/lib/browser";
 import { AppSheet } from "./app-sheet";
 import { findApp } from "./apps";
@@ -14,12 +16,14 @@ import { ProjectDetails } from "./project-details";
  * opening a project swaps the intro for that project.
  */
 export function PhoneStage({ intro }: { intro: React.ReactNode }) {
+  const content = useContent();
+  const { ui } = content;
   const [openId, setOpenId] = useState<string | null>(null);
   const inline = useMediaQuery("(min-width: 768px)", true);
   const phone = useRef<PhoneHandle>(null);
   const stage = useRef<HTMLElement>(null);
   const lastOpen = useRef<string | null>(null);
-  const open = findApp(openId);
+  const open = findApp(openId, content);
   const project = inline && open?.kind === "project" ? open.app : null;
 
   const openApp = useCallback((id: string) => {
@@ -50,7 +54,7 @@ export function PhoneStage({ intro }: { intro: React.ReactNode }) {
   return (
     <section
       ref={stage}
-      aria-label="Introduction and mobile apps"
+      aria-label={ui.phoneRegion}
       className="wrap grid scroll-mt-16 items-center gap-x-10 gap-y-10 pt-6 pb-16 md:grid-cols-[minmax(0,1fr)_auto] md:pt-8 md:pb-24 lg:gap-x-20"
     >
       <div className="grid">
@@ -68,7 +72,7 @@ export function PhoneStage({ intro }: { intro: React.ReactNode }) {
               className="text-link mb-6 inline-flex min-h-11 items-center gap-2 font-medium"
             >
               <ArrowLeft aria-hidden="true" className="size-4" />
-              Close the app
+              {ui.closeApp}
             </button>
             <h2 className="display mb-5 text-[clamp(2.5rem,5vw,4.5rem)]">{project.title ?? project.name}</h2>
             <ProjectDetails app={project} />
@@ -78,17 +82,17 @@ export function PhoneStage({ intro }: { intro: React.ReactNode }) {
 
       <div className="md:justify-self-end" id="phone">
         <Phone ref={phone} open={open} inline={inline} onOpen={openApp} onClosed={closed} />
-        <p className="mt-5 max-w-[22rem] text-center text-[0.95rem] text-muted max-md:mx-auto md:max-w-none">
-          <span className="md:hidden">My apps. Tap one to open it.</span>
+        <p className="mt-5 max-w-[22rem] text-center text-[0.95rem] text-muted max-md:mx-auto md:w-0 md:max-w-none md:min-w-full">
+          <span className="md:hidden">{ui.hintSmall}</span>
           <span className="max-md:hidden">
-            {open ? "Swipe up on the bar or press Esc to go home." : "A working phone. Open an app."}
+            {open ? ui.hintOpen : ui.hintHome}
           </span>
         </p>
       </div>
 
       {open && !inline && <AppSheet key={open.id} open={open} onClose={closed} />}
       <p className="sr-only" role="status">
-        {open ? `${open.name} is open` : ""}
+        {open ? fill(ui.isOpen, open.name) : ""}
       </p>
     </section>
   );

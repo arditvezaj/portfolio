@@ -4,13 +4,16 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Placeholder } from "@/components/ui/placeholder";
+import { useContent } from "@/content/context";
 import type { MobileApp, PhonePreview } from "@/content/types";
+import { fill } from "@/content/ui";
 
 type PreviewOf<K extends PhonePreview["kind"]> = Extract<PhonePreview, { kind: K }>;
 
 /** Shows the best preview an app has. The content file decides which one. */
 export function ProjectPreview({ app, onEscape }: { app: MobileApp; onEscape: () => void }) {
   const { preview } = app;
+  const { ui } = useContent();
   switch (preview.kind) {
     case "live":
       return <LivePreview app={app} preview={preview} onEscape={onEscape} />;
@@ -27,7 +30,7 @@ export function ProjectPreview({ app, onEscape }: { app: MobileApp; onEscape: ()
             playsInline
             muted
             preload="metadata"
-            aria-label={`Recording of ${app.name}`}
+            aria-label={fill(ui.recordingOf, app.name)}
           />
         </div>
       );
@@ -45,18 +48,19 @@ function LivePreview({
   preview: PreviewOf<"live">;
   onEscape: () => void;
 }) {
+  const { ui } = useContent();
   const [ready, setReady] = useState(false);
 
   return (
-    <div className="relative h-full md:pt-[54px]" style={{ background: preview.background }}>
+    <div className={`relative h-full md:pt-[54px] ${preview.clearHomeBar ? "md:pb-5" : ""}`} style={{ background: preview.background }}>
       {!ready && (
         <p role="status" className="absolute inset-0 grid place-items-center text-[15px] text-[#3c4a52]">
-          Starting {app.name}…
+          {fill(ui.starting, app.name)}
         </p>
       )}
       <iframe
         src={preview.src}
-        title={`${app.name}, running live`}
+        title={fill(ui.runningLive, app.name)}
         className="relative h-full w-full border-0"
         onLoad={(event) => {
           setReady(true);
@@ -148,6 +152,7 @@ function ScreensPreview({ app, preview }: { app: MobileApp; preview: PreviewOf<"
 }
 
 function SummaryPreview({ app, preview }: { app: MobileApp; preview: PreviewOf<"summary"> }) {
+  const { ui } = useContent();
   const [topic, setTopic] = useState<number | null>(null);
   const open = topic === null ? null : preview.topics[topic];
 
@@ -178,7 +183,7 @@ function SummaryPreview({ app, preview }: { app: MobileApp; preview: PreviewOf<"
         <>
           <h3 className="mt-6 text-[34px] leading-tight font-bold">{app.name}</h3>
           <p className="mt-2 text-[15px] text-muted">
-            One platform, three parts. Choose one.
+            {ui.threeParts}
           </p>
           <ul className="mt-5 divide-y divide-(--ios-sep) overflow-hidden rounded-xl bg-(--ios-row)">
             {preview.topics.map((item, index) => (
