@@ -1029,36 +1029,16 @@ const webApps: Source<Site["webApps"]> = [
     ),
     role: solo,
     tech: ["Next.js", "React 19", "TypeScript", "TanStack Query", "Tailwind CSS"],
-    links: [{ label: code, href: `${github}/spacex-explorer` }],
+    links: [
+      { label: openSite, href: "https://spacexx-explorer.vercel.app" },
+      { label: code, href: `${github}/spacex-explorer` },
+    ],
     previewNote: l(
-      "Pages of the site, in English. The launch data comes from the community SpaceX API. An independent project, not connected to SpaceX.",
-      "Pamje nga faqja, në anglisht. Të dhënat vijnë nga API-ja e komunitetit për SpaceX. Projekt i pavarur, pa lidhje me SpaceX.",
-      "Seiten der Website, auf Englisch. Die Startdaten stammen aus der SpaceX-API der Community. Ein unabhängiges Projekt ohne Verbindung zu SpaceX.",
+      "The live site. Open a launch or search for “crew”. The data is a saved copy of the community SpaceX API. An independent project, not connected to SpaceX.",
+      "Faqja e vërtetë, në anglisht. Hap një lëshim ose kërko “crew”. Të dhënat janë një kopje e ruajtur e API-së së komunitetit për SpaceX. Projekt i pavarur, pa lidhje me SpaceX.",
+      "Die Live-Website, auf Englisch. Öffnen Sie einen Start oder suchen Sie nach „crew“. Die Daten sind eine gespeicherte Kopie der SpaceX-API der Community. Ein unabhängiges Projekt ohne Verbindung zu SpaceX.",
     ),
-    preview: {
-      kind: "pages",
-      address: "SpaceX Explorer",
-      pages: [
-        {
-          label: l("Launches", "Lëshimet", "Starts"),
-          src: "/projects/spacex-explorer/web-launches.webp",
-          alt: l(
-            "List of launches filtered by name and outcome, with photo, date and status",
-            "Lista e lëshimeve e filtruar sipas emrit dhe rezultatit, me foto, datë dhe status",
-            "Liste der Starts, gefiltert nach Name und Ergebnis, mit Foto, Datum und Status",
-          ),
-        },
-        {
-          label: l("Mission", "Misioni", "Mission"),
-          src: "/projects/spacex-explorer/web-mission.webp",
-          alt: l(
-            "Page of the Falcon Heavy Test Flight with its description, links and photos",
-            "Faqja e fluturimit provues të Falcon Heavy me përshkrim, lidhje dhe foto",
-            "Seite des Testflugs der Falcon Heavy mit Beschreibung, Links und Fotos",
-          ),
-        },
-      ],
-    },
+    preview: { kind: "live", src: "https://spacexx-explorer.vercel.app" },
   },
 ];
 
