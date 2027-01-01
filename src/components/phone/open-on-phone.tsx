@@ -9,7 +9,7 @@ export function OpenOnPhone({ appId, name }: { appId: string; name: string }) {
   return (
     <button
       type="button"
-      aria-label={`Open ${name} on the phone`}
+      aria-label={`Open on the phone: ${name}`}
       onClick={() => window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: appId }))}
       className="text-link inline-flex min-h-11 items-center gap-1.5 font-medium"
     >
