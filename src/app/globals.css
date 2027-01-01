@@ -1,26 +1,355 @@
 @import "tailwindcss";
 
+/* Day and night are one palette: light-dark() picks a side from color-scheme. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+
+  --c-ground: light-dark(#e3ebea, #0f2329);
+  --c-panel: light-dark(#f3f8f7, #17313a);
+  --c-line: light-dark(#b9cac9, #2e4d57);
+  --c-ink: light-dark(#10282e, #e9f2f1);
+  --c-muted: light-dark(#456066, #a5bcc0);
+  --c-accent: #ffb547;
+  --c-on-accent: #10282e;
+  --c-focus: light-dark(#0b5c74, #ffb547);
+
+  /* The landscape behind every screen: dawn by day, dusk by night. */
+  --sky-top: light-dark(#8fc3d4, #0c2b3b);
+  --sky-mid: light-dark(#d3e6e2, #1f5b6b);
+  --sky-low: light-dark(#ffdfae, #e08a4a);
+  --ridge-1: light-dark(#a9c9cb, #3b6a70);
+  --ridge-2: light-dark(#83b0b4, #27525a);
+  --ridge-3: light-dark(#5b9097, #1b4048);
+  --ridge-4: light-dark(#38717a, #122f37);
+  --ridge-5: light-dark(#1f5059, #0b2027);
+
+  /* Device hardware, shared by the phone, the browser and the API window. */
+  --metal-hi: light-dark(#d9d5cd, #8b8a86);
+  --metal-mid: light-dark(#a6a29a, #55565a);
+  --metal-lo: light-dark(#7f7c76, #2f3236);
+
+  --code-key: light-dark(#0b5c74, #8fd0df);
+  --code-string: light-dark(#8a4b00, #ffc980);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ground: var(--c-ground);
+  --color-panel: var(--c-panel);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-on-accent: var(--c-on-accent);
+  --font-sans: var(--font-mona), system-ui, sans-serif;
+  --font-ios: -apple-system, BlinkMacSystemFont, var(--font-mona), system-ui, sans-serif;
+  --font-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--c-ground);
+    color: var(--c-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--c-focus);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--c-accent);
+    color: var(--c-on-accent);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility display {
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+@utility title {
+  font-stretch: 106%;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+@utility text-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Landscape */
+.sky {
+  background: linear-gradient(
+    to bottom,
+    var(--sky-top),
+    var(--sky-mid) 40%,
+    var(--sky-low) 68%
+  );
+}
+
+/* Shared device edge */
+@utility rim {
+  background: linear-gradient(
+    135deg,
+    var(--metal-hi),
+    var(--metal-mid) 22%,
+    var(--metal-lo) 50%,
+    var(--metal-mid) 78%,
+    var(--metal-hi)
+  );
+}
+
+/* --- Phone ------------------------------------------------------------- */
+
+/* Small screens: the visitor already holds a phone, so the device frame goes
+   away and the home screen sits directly on the page. */
+.phone-slot {
+  --s: 1;
+}
+.phone {
+  position: relative;
+}
+.phone-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  font-family: var(--font-ios);
+  font-size: 16px;
+  line-height: 1.35;
+  isolation: isolate;
+}
+.phone-only {
+  display: none;
+}
+
+/* From tablets up: a full iPhone, laid out at its real 393 x 852 points and
+   scaled to the space available, so everything inside keeps iOS proportions. */
+@media (min-width: 768px) {
+  .phone-slot {
+    --s: 0.74;
+    width: calc(417px * var(--s));
+    height: calc(876px * var(--s));
+  }
+  .phone {
+    width: 417px;
+    height: 876px;
+    padding: 12px;
+    border-radius: 68px;
+    transform: scale(var(--s));
+    transform-origin: top left;
+    box-shadow:
+      0 2px 3px rgb(6 22 27 / 0.25),
+      0 40px 70px -24px rgb(6 22 27 / 0.55);
+  }
+  .phone::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 64px;
+    background: #050809;
+  }
+  .phone-screen {
+    width: 393px;
+    height: 852px;
+    border-radius: 56px;
+  }
+  .phone-only {
+    display: revert;
+  }
+}
+@media (min-width: 768px) and (min-height: 800px) {
+  .phone-slot {
+    --s: 0.8;
+  }
+}
+@media (min-width: 1024px) and (min-height: 880px) {
+  .phone-slot {
+    --s: 0.88;
+  }
+}
+@media (min-width: 1024px) and (min-height: 1000px) {
+  .phone-slot {
+    --s: 0.96;
+  }
+}
+
+.home-ink {
+  color: light-dark(#0c262c, #fff);
+}
+.glass {
+  background: light-dark(rgb(255 255 255 / 0.5), rgb(10 32 39 / 0.45));
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.1));
+}
+.app-icon {
+  border-radius: 24%;
+}
+
+/* Inside the built-in apps */
+.ios {
+  --ios-bg: light-dark(#eef2f3, #08171b);
+  --ios-row: light-dark(#fff, #152a31);
+  --ios-sep: light-dark(#d9e1e3, #26404a);
+  --ios-tint: light-dark(#0b6580, #7fd0e4);
+  background: var(--ios-bg);
+  color: var(--c-ink);
+}
+
+/* Screenshots keep their shape. On small screens the empty strip for the status
+   bar (54 of 852 points) may slide out of view, because the real one is there. */
+.screens-area {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.hotspots {
+  position: relative;
+  flex: none;
+  aspect-ratio: 393 / 852;
+  height: min(100% + 3.25rem, 100vw * 852 / 393);
+}
+@media (min-width: 768px) {
+  .hotspots {
+    height: 100%;
+  }
+}
+.hotspot {
+  position: absolute;
+  border-radius: 12px;
+  outline-offset: -2px;
+}
+.hotspots[data-hint="true"] .hotspot {
+  background: rgb(255 181 71 / 0.28);
+  box-shadow: inset 0 0 0 2px #d98200;
+}
+.hotspot:focus-visible {
+  outline: 3px solid #0b5c74;
+  background: rgb(255 181 71 / 0.28);
+}
+@media (hover: hover) {
+  .hotspot:hover {
+    background: rgb(255 181 71 / 0.2);
+  }
+}
+
+/* Full-screen app on small screens */
+.sheet {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--c-ground);
+  color: var(--c-ink);
+}
+.sheet::backdrop {
+  background: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open] {
+    animation: sheet-in 320ms cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+    border-radius: 3rem;
+  }
+}
+body:has(dialog.sheet[open]) {
+  overflow: hidden;
+}
+
+/* --- API walkthrough ---------------------------------------------------- */
+.wire {
+  background: var(--c-line);
+  transition: background-color 200ms;
+}
+.wire[data-on="true"] {
+  background: var(--c-accent);
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Theme toggle icons */
+.show-in-dark {
+  display: none;
+}
+:root[data-theme="dark"] .show-in-dark {
+  display: block;
+}
+:root[data-theme="dark"] .show-in-light {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .show-in-dark {
+    display: block;
+  }
+  :root:not([data-theme="light"]) .show-in-light {
+    display: none;
+  }
 }
