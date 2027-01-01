@@ -2,7 +2,7 @@
 
 /* Day and night are one palette: light-dark() picks a side from color-scheme. */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
   --c-ground: light-dark(#e3ebea, #0f2329);
   --c-panel: light-dark(#f3f8f7, #17313a);
@@ -35,8 +35,8 @@
 :root[data-theme="light"] {
   color-scheme: light;
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
+:root[data-theme="auto"] {
+  color-scheme: light dark;
 }
 
 @theme inline {
@@ -362,20 +362,18 @@ body:has(dialog.sheet[open]) {
 }
 
 /* Theme toggle icons */
-.show-in-dark {
+.show-in-light,
+:root[data-theme="light"] .show-in-dark {
   display: none;
 }
-:root[data-theme="dark"] .show-in-dark {
+:root[data-theme="light"] .show-in-light {
   display: block;
 }
-:root[data-theme="dark"] .show-in-light {
-  display: none;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .show-in-dark {
-    display: block;
-  }
-  :root:not([data-theme="light"]) .show-in-light {
+@media (prefers-color-scheme: light) {
+  :root[data-theme="auto"] .show-in-dark {
     display: none;
+  }
+  :root[data-theme="auto"] .show-in-light {
+    display: block;
   }
 }
