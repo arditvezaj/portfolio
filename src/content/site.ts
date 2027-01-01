@@ -3,7 +3,7 @@
  *
  * - `l("English", "Shqip", "Deutsch")` is one text in all three languages.
  *   A plain string is the same everywhere, such as a name or a technology.
- * - Facts about Ardit (jobs, dates, skills, education) come from the CV.
+ * - Facts about Ardit (jobs, dates, skills, education) were given by him.
  * - Project facts come from the repositories of each project.
  * - Something still missing? Import `todo` from ./types and write `todo("...")`.
  *   It shows on the site as a dashed placeholder.
@@ -136,9 +136,9 @@ const sections: Source<Site["sections"]> = {
   web: {
     title: l("Web apps and sites", "Aplikacione dhe faqe web", "Web-Apps und Websites"),
     lead: l(
-      "Four dashboards, two company websites and two live tools. Switch tabs to see them.",
-      "Katër panele, dy faqe kompanish dhe dy vegla që punojnë këtu. Ndërro skedat për t'i parë.",
-      "Vier Dashboards, zwei Firmen-Websites und zwei Live-Tools. Wechseln Sie die Tabs, um sie anzusehen.",
+      "Five dashboards, two company websites and two live tools. Switch tabs to see them.",
+      "Pesë panele, dy faqe kompanish dhe dy vegla që punojnë këtu. Ndërro skedat për t'i parë.",
+      "Fünf Dashboards, zwei Firmen-Websites und zwei Live-Tools. Wechseln Sie die Tabs, um sie anzusehen.",
     ),
   },
   backend: { title: l("Backend work", "Puna në backend", "Backend-Arbeit") },
@@ -633,6 +633,88 @@ const webApps: Source<Site["webApps"]> = [
     },
   },
   {
+    id: "arma-fix-dashboard",
+    icon: "/projects/arma-fix/icon.png",
+    name: "Arma-Fix",
+    summary: l(
+      "The office side of the Arma-Fix platform. Staff manage client companies, their construction sites and the workers on each one, and open the reports and delivery notes that the crews photograph with the app.",
+      "Ana e zyrës e platformës Arma-Fix. Stafi menaxhon kompanitë kliente, objektet e tyre dhe punëtorët në secilin objekt, dhe hap raportet e fletëdërgesat që ekipet i fotografojnë me aplikacion.",
+      "Die Büroseite der Arma-Fix-Plattform. Das Büro verwaltet Auftraggeber, ihre Baustellen und die Mitarbeiter vor Ort und öffnet die Rapporte und Lieferscheine, die die Teams mit der App fotografieren.",
+    ),
+    role: l(
+      "Full-Stack & Mobile Engineer, May 2024 to February 2025",
+      "Full-Stack & Mobile Engineer, maj 2024 deri shkurt 2025",
+      "Full-Stack & Mobile Engineer, Mai 2024 bis Februar 2025",
+    ),
+    tech: ["Next.js", "TypeScript", "Redux Toolkit", "RTK Query", "Radix UI", "Zod", "Tailwind CSS"],
+    links: [{ label: l("Company site", "Faqja e kompanisë", "Website der Firma"), href: "https://armafix.ch" }],
+    previewNote: l(
+      "Real pages, in German, filled with invented companies, sites and people. The dashboard belongs to the client, so the running version isn't published here.",
+      "Faqe të vërteta, në gjermanisht, me kompani, objekte dhe njerëz të shpikur. Paneli i takon klientit, prandaj versioni që punon nuk publikohet këtu.",
+      "Echte Seiten mit erfundenen Firmen, Baustellen und Personen. Das Dashboard gehört dem Kunden, daher ist die laufende Version hier nicht veröffentlicht.",
+    ),
+    preview: {
+      kind: "pages",
+      address: "Arma-Fix",
+      pages: [
+        {
+          label: l("Sites", "Objektet", "Baustellen"),
+          src: "/projects/arma-fix/web-sites.webp",
+          alt: l(
+            "Construction sites of one company with start date, end date and status",
+            "Objektet e një kompanie me datë fillimi, datë mbarimi dhe status",
+            "Baustellen einer Firma mit Beginn, Ende und Status",
+          ),
+        },
+        {
+          label: l("One site", "Një objekt", "Eine Baustelle"),
+          src: "/projects/arma-fix/web-site.webp",
+          alt: l(
+            "One construction site with its details, its workers and a list of reports and delivery notes",
+            "Një objekt me të dhënat, punëtorët dhe listën e raporteve e fletëdërgesave",
+            "Eine Baustelle mit Angaben, Mitarbeitern und einer Liste der Rapporte und Lieferscheine",
+          ),
+        },
+        {
+          label: l("A report", "Një raport", "Ein Rapport"),
+          src: "/projects/arma-fix/web-report.webp",
+          alt: l(
+            "A signed daily report with hours per worker and a download button",
+            "Një raport ditor i nënshkruar me orët e punëtorëve dhe butonin për shkarkim",
+            "Ein unterschriebener Tagesrapport mit Stunden pro Person und Download-Button",
+          ),
+        },
+        {
+          label: l("Staff", "Stafi", "Mitarbeiter"),
+          src: "/projects/arma-fix/web-staff.webp",
+          alt: l(
+            "Staff list with photo, email, phone, date of birth and role",
+            "Lista e stafit me foto, email, telefon, datëlindje dhe rol",
+            "Mitarbeiterliste mit Foto, E-Mail, Telefon, Geburtsdatum und Rolle",
+          ),
+        },
+        {
+          label: l("One worker", "Një punëtor", "Eine Person"),
+          src: "/projects/arma-fix/web-worker.webp",
+          alt: l(
+            "One worker with photo, contact details and buttons for the ID documents",
+            "Një punëtor me foto, kontakte dhe butona për dokumentet e identitetit",
+            "Eine Person mit Foto, Kontaktdaten und Schaltflächen für die Ausweise",
+          ),
+        },
+        {
+          label: l("Companies", "Kompanitë", "Firmen"),
+          src: "/projects/arma-fix/web-companies.webp",
+          alt: l(
+            "List of client companies with their logos and a search field",
+            "Lista e kompanive kliente me logot e tyre dhe fushë kërkimi",
+            "Liste der Auftraggeber mit Logos und Suchfeld",
+          ),
+        },
+      ],
+    },
+  },
+  {
     id: "ag-market-admin",
     icon: "/projects/ag-market/icon.png",
     name: "AG Market Admin",
@@ -1098,6 +1180,7 @@ const caseStudies: Source<Site["caseStudies"]> = [
       "Punë për klient, Arma-Fix AG, Zvicër, 2024 deri 2025",
       "Kundenauftrag, Arma-Fix AG, Schweiz, 2024 bis 2025",
     ),
+    cover: { web: "/projects/arma-fix/web-site.webp", app: "/projects/arma-fix/app-home.webp" },
     appId: "arma-fix",
     problem: l(
       "One product had to work as a phone app and as a web dashboard, on top of the same data.",
@@ -1305,7 +1388,7 @@ export const chartEnd = "2027-01";
 
 const kosovo = l("Kosovo", "Kosovë", "Kosovo");
 
-/** Job titles stay in English, as on the CV. */
+/** Job titles stay in English. */
 const jobs: Source<Site["jobs"]> = [
   {
     company: "UNISOFT L.L.C.",
@@ -1338,7 +1421,7 @@ const jobs: Source<Site["jobs"]> = [
     place: kosovo,
     start: "2024-08",
     end: "2025-04",
-    // ombrellatech.com from the CV did not resolve when the site was built.
+    // ombrellatech.com did not resolve when the site was built.
     points: [
       l(
         "Translated complex Figma designs into responsive interfaces.",
@@ -1412,7 +1495,7 @@ const jobs: Source<Site["jobs"]> = [
     place: kosovo,
     start: "2021-02",
     end: "2022-11",
-    // distanceacademia.com from the CV did not resolve when the site was built.
+    // distanceacademia.com did not resolve when the site was built.
     points: [
       l(
         "Moved class-based React components to functional components with Hooks.",
