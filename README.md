@@ -1,19 +1,46 @@
 # Ardit Vezaj, portfolio
 
-**Live: [arditvezaj.vercel.app](https://arditvezaj.vercel.app)**
+The personal site of Ardit Vezaj, a full-stack engineer working with React Native, Next.js and NestJS. The mobile apps run inside a working phone, the web projects open in a browser window, and the backend section walks through a real API route.
 
-Portfolio of a full-stack engineer working with React Native, Next.js and NestJS. The apps run inside a working phone, the web projects open in a browser window, and the backend section walks through a real API route. In English (`/`), Albanian (`/sq`) and German (`/de`).
+**[arditvezaj.vercel.app](https://arditvezaj.vercel.app)** in English, [Albanian](https://arditvezaj.vercel.app/sq) and [German](https://arditvezaj.vercel.app/de)
+
+![Next.js 16](https://img.shields.io/badge/Next.js%2016-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![React 19](https://img.shields.io/badge/React%2019-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind%20CSS%204-0B1120?style=flat-square&logo=tailwindcss&logoColor=38BDF8) ![ESLint](https://img.shields.io/badge/ESLint-4B32C3?style=flat-square&logo=eslint&logoColor=white) ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.webp">
   <img src="docs/screenshot-light.webp" alt="Home page: a short introduction on the left and an interactive iPhone with app icons on the right">
 </picture>
 
-## Tech
+## What's inside
 
-- Next.js 16 (App Router, static output) and React 19
-- TypeScript
-- Tailwind CSS 4
+- **A phone you can use.** Six apps run in it as real web builds on sample data. Scroll, tap, order, book or play. Arma-Fix, which belongs to a client, is shown with screens you can tap through.
+- **A browser window** with five dashboards, two company websites and two live tools.
+- **A walkthrough of an API route,** from the request to the answer.
+- **Three languages,** each a page of its own, with one place for all texts.
+- **Dark first.** A button switches to light, and the phone's settings can follow the device.
+- **Made for everyone.** It works by keyboard, touch and mouse, from 320 pixels wide, and respects reduced motion.
+
+## Projects shown
+
+![React Native](https://img.shields.io/badge/React%20Native-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Expo](https://img.shields.io/badge/Expo-1B1F23?style=flat-square&logo=expo&logoColor=white) ![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-764ABC?style=flat-square&logo=redux&logoColor=white) ![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white) ![TypeORM](https://img.shields.io/badge/TypeORM-C73A1D?style=flat-square&logo=typeorm&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-1D63ED?style=flat-square&logo=docker&logoColor=white) ![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=flat-square&logo=stripe&logoColor=white)
+
+| Project | What it is | Parts | Code |
+| --- | --- | --- | --- |
+| Arma-Fix | Construction sites, staff and site reports for a Swiss company (client work) | App, dashboard, API | Private |
+| Car Rental | Booking platform for rental companies and their customers | App, dashboard, API | Private |
+| AG Market | Online shop with a staff mode, stock and refunds. [Open the site](https://ag-market.vercel.app) | App, dashboard, API | [App](https://github.com/arditvezaj/ecommerce-app), [dashboard](https://github.com/arditvezaj/ecommerce-dashboard), [API](https://github.com/arditvezaj/ecommerce-backend) |
+| Emergency Call | Emergency reports with live alerts for the centers. [Open the demo](https://emergency-call-dashboard.vercel.app) | App, dashboard, API | [App](https://github.com/arditvezaj/emergency-call-app), [dashboard](https://github.com/arditvezaj/emergency-call-dashboard), [API](https://github.com/arditvezaj/emergency-call-backend) |
+| QuickBite | Restaurant orders, from the table to the kitchen | App, dashboard, API | [Dashboard](https://github.com/arditvezaj/food-ordering-dashboard) |
+| Pawsition | Logic puzzle with a new level every day | Game | [Game](https://github.com/arditvezaj/pawsition) |
+| Tasks | Task manager that works offline | App | [App](https://github.com/arditvezaj/task-manager-app) |
+| N.N.SH. DITI | Company website with a 3D house that builds itself. [Open the site](https://www.nnsh-diti.com) | Website | Private |
+| Novel Innenausbau | Website of a Swiss interior builder. [Open the site](https://www.novel-ag.ch) | Website | Private |
+| Invoice Checkout | VAT and invoice splitting without rounding errors. [Open it](https://invoice-checkout.vercel.app) | Web tool | [Code](https://github.com/arditvezaj/invoice-checkout) |
+| Leave calculator | Annual leave under Kosovo's Labour Law. [Open it](https://kosovo-leave-calculator.vercel.app) | Web tool | [Code](https://github.com/arditvezaj/kosovo-leave-calculator) |
+
+## How it's built
+
+- Next.js 16 with the App Router and static output, React 19 with the React Compiler, TypeScript and Tailwind CSS 4
 - Mona Sans through `next/font`, icons from Lucide
 - No animation or UI library: the phone uses the Web Animations API, and the small-screen views use native `<dialog>` and `popover`
 
