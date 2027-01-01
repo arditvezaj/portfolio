@@ -99,7 +99,7 @@ export function HomeScreen({
               {time || "\u00a0"}
             </p>
           </div>
-          <p className="text-[13px] leading-snug">{ui.openToRoles}</p>
+          <p className="text-[13px] leading-snug">{ui.timeZone}</p>
         </div>
       </div>
 
