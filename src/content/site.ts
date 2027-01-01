@@ -5,12 +5,12 @@
  *   A plain string is the same everywhere, such as a name or a technology.
  * - Facts about Ardit (jobs, dates, skills, education) come from the CV.
  * - Project facts come from the repositories of each project.
- * - `todo("...")` marks something still missing. It shows on the site as a
- *   dashed placeholder; replace it with a text to fill it in.
+ * - Something still missing? Import `todo` from ./types and write `todo("...")`.
+ *   It shows on the site as a dashed placeholder.
  *
  * Labels of buttons and headings are in ui.ts.
  */
-import { todo, type Site, type Source } from "./types";
+import type { Site, Source } from "./types";
 
 const l = (en: string, sq: string, de: string) => ({ en, sq, de });
 
@@ -706,7 +706,10 @@ const webApps: Source<Site["webApps"]> = [
     ),
     role: solo,
     tech: ["Next.js", "React 19", "TypeScript", "Server-Sent Events", "Tailwind CSS"],
-    links: [{ label: dashboardCode, href: `${github}/emergency-call-dashboard` }],
+    links: [
+      { label: openSite, href: "https://emergency-call-dashboard.vercel.app" },
+      { label: dashboardCode, href: `${github}/emergency-call-dashboard` },
+    ],
     previewNote: l(
       "Real pages with sample reports.",
       "Faqe të vërteta me raporte shembull.",
@@ -1011,16 +1014,15 @@ const caseStudies: Source<Site["caseStudies"]> = [
         "Raporti i dërguar nga aplikacioni shfaqet menjëherë në panelin e qendrës, dhe çdo ndryshim statusi kthehet te telefoni.",
         "Eine Meldung aus der App erscheint live im Dashboard der Zentrale, und jede Statusänderung geht zurück aufs Handy.",
       ),
-      todo(
-        l(
-          "Add a hosted demo, or real usage if there is any",
-          "Shto një demo online, ose përdorim real nëse ka",
-          "Online-Demo ergänzen oder echte Nutzung, falls vorhanden",
-        ),
+      l(
+        "The dashboard is online as a demo with invented reports, and the app runs on the phone at the top of this page.",
+        "Paneli është online si demo me raporte të shpikura, dhe aplikacioni punon në telefonin në krye të kësaj faqeje.",
+        "Das Dashboard ist als Demo mit erfundenen Meldungen online, und die App läuft auf dem Handy oben auf dieser Seite.",
       ),
     ],
     tech: ["React Native", "Expo", "Next.js", "NestJS", "Supabase Postgres", "Server-Sent Events"],
     links: [
+      { label: l("Live dashboard", "Paneli online", "Live-Dashboard"), href: "https://emergency-call-dashboard.vercel.app" },
       { label: l("App", "Aplikacioni", "App"), href: `${github}/emergency-call-app` },
       { label: l("Dashboard", "Paneli", "Dashboard"), href: `${github}/emergency-call-dashboard` },
       { label: "API", href: `${github}/emergency-call-backend` },
