@@ -142,6 +142,8 @@ export type Person = {
   headline: string;
   intro: string;
   email: string;
+  /** As it should be shown, with the country code. The link leaves the spaces out. */
+  phone: string;
   cv: string;
   github: Link;
   linkedin: Link;

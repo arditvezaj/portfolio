@@ -71,6 +71,7 @@ const person: Source<Site["person"]> = {
     "Full-Stack-Entwickler mit TypeScript: vorne React Native und Next.js, dahinter NestJS und PostgreSQL.",
   ),
   email: "arditvezaj1@gmail.com",
+  phone: "+383 45 574 288",
   cv: "/cv/Ardit-Vezaj-CV.pdf",
   github: { label: "GitHub", href: github },
   linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/in/arditvezaj" },

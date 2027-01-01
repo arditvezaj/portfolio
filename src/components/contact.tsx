@@ -25,6 +25,12 @@ export function Contact({ content: { person, ui } }: { content: Content }) {
         >
           {person.email}
         </a>
+        <a
+          href={`tel:${person.phone.replaceAll(" ", "")}`}
+          className="title text-link mt-2 inline-flex min-h-11 items-center text-[clamp(1.15rem,2.4vw,1.6rem)] whitespace-nowrap"
+        >
+          {person.phone}
+        </a>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
           <CopyEmail
             email={person.email}
