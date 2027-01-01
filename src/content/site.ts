@@ -176,7 +176,12 @@ const mobileApps: Source<Site["mobileApps"]> = [
     ),
     role: soloAll,
     tech: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "RTK Query", "Reanimated", "i18next"],
-    links: [],
+    links: [
+      {
+        label: l("Photo credits", "Autorët e fotove", "Bildnachweise"),
+        href: "/apps/car-rental/credits.txt",
+      },
+    ],
     previewNote: l(
       "This is the app itself, running live on its built-in sample data, in the language of this page. Open the BMW and try the 360° view. The code is private.",
       "Ky është vetë aplikacioni, që punon këtu me të dhëna shembull, në gjuhën e kësaj faqeje. Hape BMW-në dhe provo pamjen 360°. Kodi është privat.",

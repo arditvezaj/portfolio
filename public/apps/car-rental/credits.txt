@@ -1,0 +1,21 @@
+Car photos in the Car Rental demo
+
+All photos are from Wikimedia Commons, resized, and licensed under
+CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+
+BMW X5, Dinkun Chen
+https://commons.wikimedia.org/wiki/File:BMW_X5_%28G05%29_China_%2810%29.jpg
+
+Volkswagen Golf, Alexander Migl
+https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VIII_1X7A0164.jpg
+
+Mercedes-Benz E-Class, Sam Wong
+https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W213.jpg
+
+Toyota Yaris, Tokumeigakarinoaoshima
+https://commons.wikimedia.org/wiki/File:Toyota_YARiS_HYBRID_G_%28XP210_prototype%29_front.jpg
+
+Skoda Octavia, Vauxford
+https://commons.wikimedia.org/wiki/File:2018_Skoda_Octavia_SE_TDi_S-A_1.6_Front.jpg
+
+The 360-degree pictures show no real car. They were rendered for this project.
