@@ -6,7 +6,7 @@ import type { Content } from "./index";
 /** What the interactive parts need. The rest of the page renders on the server. */
 export type ClientContent = Pick<
   Content,
-  "locale" | "ui" | "person" | "nav" | "mobileApps" | "webApps" | "jobs" | "skills" | "about"
+  "locale" | "ui" | "person" | "nav" | "mobileApps" | "webApps" | "jobs" | "skills"
 >;
 
 const ContentContext = createContext<ClientContent | null>(null);

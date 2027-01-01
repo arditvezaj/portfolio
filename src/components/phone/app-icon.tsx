@@ -1,4 +1,4 @@
-import { FileText, Layers, Mail, Settings } from "lucide-react";
+import { Layers, Mail, Settings } from "lucide-react";
 import Image from "next/image";
 import type { AppIcon as Icon } from "@/content/types";
 import type { BuiltInId } from "./apps";
@@ -26,7 +26,6 @@ export function ProjectIcon({ icon }: { icon: Icon }) {
 const builtIn: Record<BuiltInId, { background: string; color: string; Icon: typeof Mail }> = {
   stack: { background: "#10282e", color: "#ffb547", Icon: Layers },
   settings: { background: "#8d979c", color: "#fff", Icon: Settings },
-  cv: { background: "#ffb547", color: "#10282e", Icon: FileText },
   mail: { background: "#1b7fb0", color: "#fff", Icon: Mail },
 };
 

@@ -34,8 +34,5 @@ export function siteMetadata(locale: Locale): Metadata {
 }
 
 export const siteViewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e3ebea" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f2329" },
-  ],
+  themeColor: "#0f2329",
 };

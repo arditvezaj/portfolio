@@ -1,8 +1,8 @@
 import type { ClientContent } from "@/content/context";
 import type { MobileApp } from "@/content/types";
 
-/** Small apps that come with the phone. They show the CV, not projects. */
-export const builtInApps = { stack: "stack", settings: "settings", cv: "cvShort", mail: "mail" } as const;
+/** Small apps that come with the phone. They are not projects. */
+export const builtInApps = { stack: "stack", settings: "settings", mail: "mail" } as const;
 
 export type BuiltInId = keyof typeof builtInApps;
 

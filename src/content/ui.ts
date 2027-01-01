@@ -14,8 +14,6 @@ const labels = {
   ),
   viewWork: l("View work", "Shiko projektet", "Projekte ansehen"),
   downloadCv: l("Download CV", "Shkarko CV-në", "Lebenslauf herunterladen"),
-  downloadCvShort: l("Download CV", "Shkarko CV-në", "Lebenslauf"),
-  cvShort: l("CV", "CV", "CV"),
   placeholder: l("Placeholder", "Për t'u plotësuar", "Platzhalter"),
   newTab: l("(opens in a new tab)", "(hapet në skedë të re)", "(öffnet in neuem Tab)"),
 
@@ -110,7 +108,6 @@ const labels = {
   day: l("Day", "Ditë", "Tag"),
   night: l("Night", "Natë", "Nacht"),
   auto: l("Same as your device", "Si në pajisjen tënde", "Wie auf Ihrem Gerät"),
-  experience: l("Experience", "Përvoja", "Erfahrung"),
   newMessage: l("New message", "Mesazh i ri", "Neue Nachricht"),
   mailTo: l("To", "Për", "An"),
   subject: l("Subject", "Tema", "Betreff"),

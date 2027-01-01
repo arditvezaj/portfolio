@@ -1,4 +1,3 @@
-import { Download } from "lucide-react";
 import type { Content } from "@/content";
 import { CopyEmail } from "./copy-email";
 import { Landscape } from "./landscape";
@@ -33,14 +32,6 @@ export function Contact({ content: { person, ui } }: { content: Content }) {
           />
           <ExternalLink link={person.linkedin} />
           <ExternalLink link={person.github} />
-          <a
-            href={person.cv}
-            download
-            className="text-link inline-flex min-h-11 items-center gap-1.5 font-medium"
-          >
-            <Download aria-hidden="true" className="size-4" />
-            {ui.downloadCv}
-          </a>
         </div>
       </div>
     </section>

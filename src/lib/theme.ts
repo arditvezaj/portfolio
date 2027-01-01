@@ -7,15 +7,13 @@ export type Theme = "light" | "dark" | "auto";
 const EVENT = "themechange";
 
 const read = (): Theme =>
-  (document.documentElement.dataset.theme as Theme | undefined) ?? "auto";
+  (document.documentElement.dataset.theme as Theme | undefined) ?? "dark";
 
 export function setTheme(theme: Theme) {
   const root = document.documentElement;
-  if (theme === "auto") delete root.dataset.theme;
-  else root.dataset.theme = theme;
+  root.dataset.theme = theme;
   try {
-    if (theme === "auto") localStorage.removeItem(KEY);
-    else localStorage.setItem(KEY, theme);
+    localStorage.setItem(KEY, theme);
   } catch {
     // Private mode: the choice lasts until the page is closed.
   }
@@ -38,6 +36,6 @@ export function useTheme(): Theme {
       return () => window.removeEventListener(EVENT, notify);
     },
     read,
-    () => "auto",
+    () => "dark",
   );
 }
