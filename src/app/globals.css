@@ -178,6 +178,11 @@
     --s: 0.74;
     width: calc(417px * var(--s));
     height: calc(876px * var(--s));
+    border-radius: calc(68px * var(--s));
+    /* Here and not on the scaled phone, where Chrome can draw a seam. */
+    box-shadow:
+      0 2px 3px rgb(6 22 27 / 0.25),
+      0 35px 62px -21px rgb(6 22 27 / 0.55);
   }
   .phone {
     width: 417px;
@@ -186,9 +191,6 @@
     border-radius: 68px;
     transform: scale(var(--s));
     transform-origin: top left;
-    box-shadow:
-      0 2px 3px rgb(6 22 27 / 0.25),
-      0 40px 70px -24px rgb(6 22 27 / 0.55);
   }
   .phone::before {
     content: "";
