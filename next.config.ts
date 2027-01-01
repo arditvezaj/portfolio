@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [],
       afterFiles: [],
-      fallback: ["task-manager", "pawsition", "car-rental"].map((app) => ({
+      fallback: ["task-manager", "pawsition", "car-rental", "quickbite", "emergency-call", "ag-market"].map((app) => ({
         source: `/apps/${app}/:path*`,
         destination: `/apps/${app}/index.html`,
       })),

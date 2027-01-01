@@ -1,5 +1,6 @@
 "use client";
 
+import Script from "next/script";
 import { useCallback, useEffect, useImperativeHandle, useRef, type Ref } from "react";
 import { Landscape } from "@/components/landscape";
 import { useContent } from "@/content/context";
@@ -119,9 +120,10 @@ export function Phone({
 
   return (
     <div className="phone-slot">
+      {inline && <Script src="/apps/phone-scroll.js" strategy="lazyOnload" />}
       <div className="phone md:rim">
         <SideButtons />
-        <div ref={screen} className="phone-screen">
+        <div ref={screen} className="phone-screen" data-drag-scroll>
           <Landscape x={150} width={470} />
           <HomeScreen hidden={shown !== null} onOpen={onOpen} />
           {shown && (

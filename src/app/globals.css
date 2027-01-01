@@ -246,31 +246,31 @@
   color: var(--c-ink);
 }
 
-/* Screenshots keep their shape. On small screens the empty strip for the status
-   bar (54 of 852 points) may slide out of view, because the real one is there. */
-.screens-area {
+/* Screenshots of an app. One point of the app is 1/393 of the screen's width. */
+.screens {
+  --pt: calc(100cqw / 393);
+  container-type: inline-size;
   display: flex;
-  justify-content: center;
-  align-items: flex-end;
+  flex-direction: column;
+  height: 100%;
   overflow: hidden;
 }
-.hotspots {
-  position: relative;
+.screens > * {
   flex: none;
-  aspect-ratio: 393 / 852;
-  height: min(100% + 3.25rem, 100vw * 852 / 393);
 }
-@media (min-width: 768px) {
-  .hotspots {
-    height: 100%;
-  }
+.screens > .screens-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
 }
 .hotspot {
   position: absolute;
   border-radius: 12px;
   outline-offset: -2px;
 }
-.hotspots[data-hint="true"] .hotspot {
+.screens[data-hint="true"] .hotspot {
   background: rgb(255 181 71 / 0.28);
   box-shadow: inset 0 0 0 2px #d98200;
 }
