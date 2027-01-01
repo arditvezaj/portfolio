@@ -6,6 +6,7 @@ import { useMediaQuery } from "@/lib/browser";
 import { AppSheet } from "./app-sheet";
 import { findApp } from "./apps";
 import { Phone, type PhoneHandle } from "./phone";
+import { OPEN_EVENT } from "./open-on-phone";
 import { ProjectDetails } from "./project-details";
 
 /**
@@ -25,6 +26,16 @@ export function PhoneStage({ intro }: { intro: React.ReactNode }) {
     lastOpen.current = id;
     setOpenId(id);
   }, []);
+
+  // Buttons further down the page can open an app too.
+  useEffect(() => {
+    const onRequest = (event: Event) => {
+      stage.current?.scrollIntoView();
+      openApp((event as CustomEvent<string>).detail);
+    };
+    window.addEventListener(OPEN_EVENT, onRequest);
+    return () => window.removeEventListener(OPEN_EVENT, onRequest);
+  }, [openApp]);
   const closed = useCallback(() => setOpenId(null), []);
 
   // Back on the home screen, focus returns to the icon that was opened.
@@ -40,7 +51,7 @@ export function PhoneStage({ intro }: { intro: React.ReactNode }) {
     <section
       ref={stage}
       aria-label="Introduction and mobile apps"
-      className="wrap grid items-center gap-x-10 gap-y-10 pt-6 pb-16 md:grid-cols-[minmax(0,1fr)_auto] md:pt-8 md:pb-24 lg:gap-x-20"
+      className="wrap grid scroll-mt-16 items-center gap-x-10 gap-y-10 pt-6 pb-16 md:grid-cols-[minmax(0,1fr)_auto] md:pt-8 md:pb-24 lg:gap-x-20"
     >
       <div className="grid">
         <div

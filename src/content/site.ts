@@ -57,7 +57,7 @@ export const mobileApps: MobileApp[] = [
   {
     id: "ag-market",
     name: "AG Market",
-    icon: { src: "/projects/ag-market/icon.webp" },
+    icon: { src: "/projects/ag-market/icon.png" },
     tagline: "Shopping app with a built-in staff mode",
     summary:
       "The shopper side of an e-commerce platform: browse, save, check out with or without an account, and follow orders. Staff switch the same app into a work mode to approve orders, scan barcodes and count stock.",
@@ -128,7 +128,7 @@ export const mobileApps: MobileApp[] = [
     id: "emergency-call",
     name: "Emergency",
     title: "Emergency Call",
-    icon: { src: "/projects/emergency-call/icon.webp" },
+    icon: { src: "/projects/emergency-call/icon.png" },
     tagline: "Report an emergency in Kosovo in a few taps",
     summary:
       "For anyone in Kosovo who needs police, an ambulance or firefighters. It finds your position, sends a report to the nearest matching center and shows what happens next. A direct call is always one tap away. In Albanian, English and Serbian.",
@@ -197,7 +197,7 @@ export const mobileApps: MobileApp[] = [
     id: "task-manager",
     name: "Tasks",
     title: "Task Manager",
-    icon: { src: "/projects/task-manager/icon.webp" },
+    icon: { src: "/projects/task-manager/icon.png" },
     tagline: "Task list that works offline",
     summary:
       "Create, search, filter, complete and delete tasks. On a phone everything is saved on the device, and stored data is checked before use so one bad entry can't crash the app.",
@@ -356,6 +356,11 @@ export const caseStudies: CaseStudy[] = [
     id: "emergency-call",
     name: "Emergency Call",
     context: "Personal project, 2026",
+    cover: {
+      web: "/projects/emergency-call/web-map.webp",
+      app: "/projects/emergency-call/app-home.webp",
+    },
+    appId: "emergency-call",
     problem:
       "Somebody reporting an emergency may have a weak connection, little time and no exact address. The report still has to reach the right center, and the person has to know whether it did.",
     work:
@@ -389,6 +394,11 @@ export const caseStudies: CaseStudy[] = [
     id: "ag-market",
     name: "AG Market",
     context: "Personal project, 2025 to 2026",
+    cover: {
+      web: "/projects/ag-market/web-dashboard.webp",
+      app: "/projects/ag-market/app-home.webp",
+    },
+    appId: "ag-market",
     problem:
       "Shoppers and staff use the same products, stock and orders, but must never have the same access.",
     work:
@@ -409,7 +419,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     result: [
       "One API runs both the shop and the back office, with unit and end-to-end tests and a generated OpenAPI contract.",
-      todo("The dashboard demo link on GitHub is offline. Add a working one"),
+      todo("Add a hosted demo"),
     ],
     tech: ["React Native", "Expo", "Next.js", "NestJS", "Prisma", "PostgreSQL", "Docker"],
     links: [
@@ -422,6 +432,7 @@ export const caseStudies: CaseStudy[] = [
     id: "arma-fix",
     name: "Arma-Fix platform",
     context: "Client work, Arma-Fix AG, Switzerland, 2024 to 2025",
+    appId: "arma-fix",
     problem:
       "One product had to work as a phone app and as a web dashboard, on top of the same data.",
     work:
@@ -653,5 +664,6 @@ export const nav: Link[] = [
   { label: "Web", href: "#web" },
   { label: "Backend", href: "#backend" },
   { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];

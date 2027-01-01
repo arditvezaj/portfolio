@@ -130,7 +130,9 @@
     to bottom,
     var(--sky-top),
     var(--sky-mid) 40%,
-    var(--sky-low) 68%
+    var(--sky-low) 68%,
+    var(--sky-low) 90%,
+    var(--ridge-5) 90%
   );
 }
 

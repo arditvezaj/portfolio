@@ -1,7 +1,30 @@
+import Image from "next/image";
+import { Landscape } from "@/components/landscape";
+import { OpenOnPhone } from "@/components/phone/open-on-phone";
 import { LinkRow } from "@/components/ui/links";
 import { Copy } from "@/components/ui/placeholder";
 import { caseStudies } from "@/content/site";
 import { isTodo } from "@/content/types";
+
+/** The dashboard and the app side by side, in front of the same landscape. */
+function Cover({ web, app }: { web: string; app: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative isolate mt-6 aspect-[16/11] max-w-[30rem] overflow-hidden rounded-3xl"
+    >
+      <Landscape x={400} width={1400} />
+      <div className="rim absolute top-[13%] left-[6%] w-[74%] rounded-lg p-[3px]">
+        <Image src={web} alt="" width={640} height={400} sizes="320px" className="w-full rounded-md" />
+      </div>
+      <div className="rim absolute right-[7%] -bottom-[12%] w-[27%] rounded-[1.1rem] p-[2px] shadow-[0_12px_30px_-8px_rgb(6_22_27/0.7)]">
+        <div className="rounded-[1rem] bg-[#050809] p-[2px]">
+          <Image src={app} alt="" width={393} height={852} sizes="130px" className="w-full rounded-[0.9rem]" />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function CaseStudies() {
   return (
@@ -18,7 +41,11 @@ export function CaseStudies() {
             </h3>
             <p className="mt-2 text-muted">{study.context}</p>
             <p className="mt-5 max-w-[30rem]">{study.tech.join(", ")}</p>
-            <LinkRow links={study.links} className="mt-2" />
+            {study.cover && <Cover {...study.cover} />}
+            <div className="mt-4 flex flex-wrap items-center gap-x-6">
+              {study.appId && <OpenOnPhone appId={study.appId} name={study.name} />}
+              <LinkRow links={study.links} />
+            </div>
           </header>
           <div className="grid max-w-[46rem] gap-9">
             <div>

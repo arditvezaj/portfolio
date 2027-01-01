@@ -1,5 +1,6 @@
 import { Download } from "lucide-react";
 import { nav, person } from "@/content/site";
+import { MobileMenu } from "./mobile-menu";
 import { ThemeToggle } from "./theme-toggle";
 
 export function Header() {
@@ -23,7 +24,7 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           <ThemeToggle />
           <a
             href={person.cv}
@@ -35,6 +36,7 @@ export function Header() {
               <span className="sr-only sm:not-sr-only">Download </span>CV
             </span>
           </a>
+          <MobileMenu links={nav} />
         </div>
       </div>
     </header>
