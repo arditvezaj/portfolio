@@ -38,7 +38,7 @@ The personal site of Ardit Vezaj, a full-stack engineer working with React Nativ
 | Novel Innenausbau | Website of a Swiss interior builder. [Open the site](https://www.novel-ag.ch) | Website | Private |
 | Invoice Checkout | VAT and invoice splitting without rounding errors. [Open it](https://invoice-checkout.vercel.app) | Web tool | [Code](https://github.com/arditvezaj/invoice-checkout) |
 | Leave calculator | Annual leave under Kosovo's Labour Law. [Open it](https://kosovo-leave-calculator.vercel.app) | Web tool | [Code](https://github.com/arditvezaj/kosovo-leave-calculator) |
-| SpaceX Explorer | 205 launches to search, filter and save | Website | [Code](https://github.com/arditvezaj/spacex-explorer) |
+| SpaceX Explorer | 205 launches to search, filter and save. [Open the site](https://spacexx-explorer.vercel.app) | Website | [Code](https://github.com/arditvezaj/spacex-explorer) |
 
 ## How it's built
 
