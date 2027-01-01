@@ -2,6 +2,7 @@
 
 import { ChevronLeft } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useContent } from "@/content/context";
 import type { OpenApp } from "./apps";
 import { BuiltInApp } from "./built-in-app";
 import { ProjectDetails } from "./project-details";
@@ -12,6 +13,7 @@ import { ProjectPreview } from "./project-preview";
  * inside a drawing of one.
  */
 export function AppSheet({ open, onClose }: { open: OpenApp; onClose: () => void }) {
+  const { ui } = useContent();
   const dialog = useRef<HTMLDialogElement>(null);
   const [view, setView] = useState<"app" | "about">("app");
 
@@ -29,10 +31,10 @@ export function AppSheet({ open, onClose }: { open: OpenApp; onClose: () => void
             className="flex min-h-11 items-center rounded-full pr-3 font-medium"
           >
             <ChevronLeft aria-hidden="true" className="size-6" />
-            Home
+            {ui.home}
           </button>
           {open.kind === "project" && (
-            <div className="flex rounded-full bg-panel p-1" role="group" aria-label="View">
+            <div className="flex rounded-full bg-panel p-1" role="group" aria-label={ui.view}>
               {(["app", "about"] as const).map((item) => (
                 <button
                   key={item}
@@ -41,7 +43,7 @@ export function AppSheet({ open, onClose }: { open: OpenApp; onClose: () => void
                   onClick={() => setView(item)}
                   className="min-h-9 rounded-full px-4 text-[15px] font-semibold aria-pressed:bg-accent aria-pressed:text-on-accent"
                 >
-                  {item === "app" ? "App" : "About"}
+                  {ui[item]}
                 </button>
               ))}
             </div>

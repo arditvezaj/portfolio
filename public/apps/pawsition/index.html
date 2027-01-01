@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Pawsition</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <!-- Added for the portfolio: always the light theme, like the phone's status bar. -->
+    <script>
+      const match = window.matchMedia.bind(window);
+      window.matchMedia = (query) =>
+        /prefers-color-scheme/.test(query) ? match(query.includes("light") ? "all" : "not all") : match(query);
+    </script>
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/apps/pawsition/favicon.ico"/></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/apps/pawsition/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/apps/pawsition/_expo/static/js/web/__common-d3e49203fe1e864290cda92018c13cea.js" defer></script><script src="/apps/pawsition/_expo/static/js/web/entry-9c5cab4c59a6898ef54991d8c0a1ac2f.js" defer></script>
+</body>
+</html>

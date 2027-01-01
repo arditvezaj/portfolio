@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useImperativeHandle, useRef, type Ref } from "react";
 import { Landscape } from "@/components/landscape";
-import { person } from "@/content/site";
+import { useContent } from "@/content/context";
+import { fill } from "@/content/ui";
 import { prefersReducedMotion, useClock } from "@/lib/browser";
 import type { OpenApp } from "./apps";
 import { BuiltInApp } from "./built-in-app";
@@ -31,6 +32,7 @@ export function Phone({
   onClosed: () => void;
   ref: Ref<PhoneHandle>;
 }) {
+  const { ui } = useContent();
   const screen = useRef<HTMLDivElement>(null);
   const appWindow = useRef<HTMLDivElement>(null);
   const closing = useRef(false);
@@ -128,7 +130,7 @@ export function Phone({
               key={shown.id}
               tabIndex={-1}
               role="region"
-              aria-label={`${shown.name}, open on the phone`}
+              aria-label={fill(ui.openOnThePhone, shown.name)}
               className="absolute inset-0 origin-top-left overflow-hidden rounded-[56px] bg-ground outline-none"
             >
               {shown.kind === "project" ? (
@@ -150,7 +152,7 @@ export function Phone({
           {shown && (
             <button
               type="button"
-              aria-label="Go to the home screen"
+              aria-label={ui.goHome}
               className={`phone-only absolute bottom-0 left-1/2 z-10 h-7 w-[210px] -translate-x-1/2 touch-none rounded-full ${
                 shown.kind === "project" && shown.app.preview.kind !== "summary"
                   ? "text-[#10181b]"
@@ -187,7 +189,8 @@ function SideButtons() {
 }
 
 function StatusBar({ className }: { className: string }) {
-  const time = useClock(person.timeZone.id);
+  const { person } = useContent();
+  const time = useClock(person.timeZone);
   return (
     <div
       aria-hidden="true"

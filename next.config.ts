@@ -13,15 +13,19 @@ const nextConfig: NextConfig = {
     },
   },
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 85] },
-  // The Task Manager app is a static Expo web build in public/apps. These keep
-  // its routes working when the frame is reloaded.
+  // Each language has its own root layout, so one 404 page serves them all.
+  experimental: { globalNotFound: true },
+  // The live apps are static Expo web builds in public/apps. Addresses that
+  // are not files belong to an app's own router, so its index page answers.
   async rewrites() {
-    const index = "/apps/task-manager/index.html";
-    return [
-      { source: "/apps/task-manager", destination: index },
-      { source: "/apps/task-manager/add-task", destination: index },
-      { source: "/apps/task-manager/task/:id", destination: index },
-    ];
+    return {
+      beforeFiles: [],
+      afterFiles: [],
+      fallback: ["task-manager", "pawsition", "car-rental"].map((app) => ({
+        source: `/apps/${app}/:path*`,
+        destination: `/apps/${app}/index.html`,
+      })),
+    };
   },
   async headers() {
     return [

@@ -2,17 +2,19 @@
 
 import { Menu } from "lucide-react";
 import { useRef } from "react";
-import type { Link } from "@/content/types";
+import { useContent } from "@/content/context";
+import { LanguageLinks } from "./language-links";
 
 /** Section links below 1024px. The browser handles Escape and outside taps. */
-export function MobileMenu({ links }: { links: Link[] }) {
+export function MobileMenu() {
+  const { nav, ui, locale } = useContent();
   const menu = useRef<HTMLDivElement>(null);
   return (
     <div className="lg:hidden">
       <button
         type="button"
         popoverTarget="sections-menu"
-        aria-label="Sections"
+        aria-label={ui.sections}
         className="grid size-11 place-items-center rounded-full transition-colors hover:bg-panel"
       >
         <Menu aria-hidden="true" className="size-6" />
@@ -21,11 +23,11 @@ export function MobileMenu({ links }: { links: Link[] }) {
         ref={menu}
         id="sections-menu"
         popover="auto"
-        className="inset-auto top-16 right-4 m-0 w-60 rounded-3xl border border-line bg-panel p-2 text-ink shadow-[0_24px_50px_-18px_rgb(6_22_27/0.6)]"
+        className="menu w-60"
       >
-        <nav aria-label="Sections">
+        <nav aria-label={ui.sections}>
           <ul>
-            {links.map((link) => (
+            {nav.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
@@ -37,6 +39,9 @@ export function MobileMenu({ links }: { links: Link[] }) {
               </li>
             ))}
           </ul>
+        </nav>
+        <nav aria-label={ui.language} className="mt-2 border-t-2 border-line pt-2 sm:hidden">
+          <LanguageLinks current={locale} />
         </nav>
       </div>
     </div>

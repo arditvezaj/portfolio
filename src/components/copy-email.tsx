@@ -1,15 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useContent } from "@/content/context";
 
-const labels = {
-  idle: "Copy email address",
-  copied: "Copied",
-  failed: "Could not copy. Select the address instead",
-};
+const labels = { idle: "copyEmail", copied: "copied", failed: "copyFailed" } as const;
 
 export function CopyEmail({ email, className = "" }: { email: string; className?: string }) {
   const [state, setState] = useState<keyof typeof labels>("idle");
+  const { ui } = useContent();
 
   useEffect(() => {
     if (state === "idle") return;
@@ -30,7 +28,7 @@ export function CopyEmail({ email, className = "" }: { email: string; className?
         }
       }}
     >
-      <span aria-live="polite">{labels[state]}</span>
+      <span aria-live="polite">{ui[labels[state]]}</span>
     </button>
   );
 }

@@ -3,7 +3,7 @@ import { Landscape } from "@/components/landscape";
 import { OpenOnPhone } from "@/components/phone/open-on-phone";
 import { LinkRow } from "@/components/ui/links";
 import { Copy } from "@/components/ui/placeholder";
-import { caseStudies } from "@/content/site";
+import type { Content } from "@/content";
 import { isTodo } from "@/content/types";
 
 /** The dashboard and the app side by side, in front of the same landscape. */
@@ -26,7 +26,7 @@ function Cover({ web, app }: { web: string; app: string }) {
   );
 }
 
-export function CaseStudies() {
+export function CaseStudies({ content: { caseStudies, ui } }: { content: Content }) {
   return (
     <div className="grid gap-16 md:gap-24">
       {caseStudies.map((study) => (
@@ -46,20 +46,21 @@ export function CaseStudies() {
               {study.appId && <OpenOnPhone appId={study.appId} name={study.name} />}
               <LinkRow links={study.links} />
             </div>
+            {study.note && <p className="text-muted">{study.note}</p>}
           </header>
           <div className="grid max-w-[46rem] gap-9">
             <div>
-              <h4 className="title text-xl">Problem</h4>
+              <h4 className="title text-xl">{ui.problem}</h4>
               <p className="mt-2 text-lg">
                 <Copy>{study.problem}</Copy>
               </p>
             </div>
             <div>
-              <h4 className="title text-xl">What I did</h4>
+              <h4 className="title text-xl">{ui.whatIDid}</h4>
               <p className="mt-2 text-lg">{study.work}</p>
             </div>
             <div>
-              <h4 className="title text-xl">Technical decisions</h4>
+              <h4 className="title text-xl">{ui.decisions}</h4>
               <dl className="mt-3 grid gap-5 border-l-4 border-accent pl-5">
                 {study.decisions.map((decision) => (
                   <div key={decision.title}>
@@ -70,7 +71,7 @@ export function CaseStudies() {
               </dl>
             </div>
             <div>
-              <h4 className="title text-xl">Result</h4>
+              <h4 className="title text-xl">{ui.result}</h4>
               {study.result.map((item) => (
                 <p key={isTodo(item) ? item.todo : item} className="mt-2 text-lg">
                   <Copy>{item}</Copy>

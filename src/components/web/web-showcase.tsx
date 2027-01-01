@@ -5,11 +5,13 @@ import { useRef, useState } from "react";
 import { Landscape } from "@/components/landscape";
 import { LinkRow } from "@/components/ui/links";
 import { Copy } from "@/components/ui/placeholder";
-import { webApps } from "@/content/site";
+import { useContent } from "@/content/context";
 import type { WebApp } from "@/content/types";
+import { fill } from "@/content/ui";
 
 /** Web projects as tabs of one browser window, made from the phone's hardware. */
 export function WebShowcase() {
+  const { webApps, ui } = useContent();
   const [selected, setSelected] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const app = webApps[selected];
@@ -36,7 +38,7 @@ export function WebShowcase() {
           <div className="overflow-hidden rounded-[0.95rem] bg-panel md:rounded-[1.2rem]">
             <div
               role="tablist"
-              aria-label="Web projects"
+              aria-label={ui.webProjects}
               onKeyDown={onKeyDown}
               className="scroll-thin flex gap-1 overflow-x-auto bg-line/60 px-2 pt-2"
             >
@@ -53,7 +55,7 @@ export function WebShowcase() {
                   aria-controls="web-panel"
                   tabIndex={index === selected ? 0 : -1}
                   onClick={() => setSelected(index)}
-                  className="min-h-11 shrink-0 rounded-t-xl px-4 text-[0.95rem] font-medium -outline-offset-3 aria-selected:bg-panel aria-selected:font-semibold"
+                  className="min-h-11 shrink-0 rounded-t-xl px-3.5 text-[0.95rem] font-medium -outline-offset-3 aria-selected:bg-panel aria-selected:font-semibold"
                 >
                   {item.name}
                 </button>
@@ -71,6 +73,7 @@ export function WebShowcase() {
 
 function BrowserPage({ app }: { app: WebApp }) {
   const { preview } = app;
+  const { ui } = useContent();
   const [page, setPage] = useState(0);
   const [ready, setReady] = useState(false);
 
@@ -79,7 +82,7 @@ function BrowserPage({ app }: { app: WebApp }) {
       {preview.kind === "pages" ? (
         <div
           role="group"
-          aria-label={`Pages of ${preview.address}`}
+          aria-label={fill(ui.pagesOf, preview.address)}
           className="scroll-thin flex gap-1 overflow-x-auto px-2 py-2"
         >
           {preview.pages.map((item, index) => (
@@ -121,12 +124,12 @@ function BrowserPage({ app }: { app: WebApp }) {
         <div className="relative h-[34rem] border-y border-line bg-white md:h-auto md:aspect-[1280/800]">
           {!ready && (
             <p role="status" className="absolute inset-0 grid place-items-center text-[#3c4a52]">
-              Loading the live site…
+              {ui.loadingSite}
             </p>
           )}
           <iframe
             src={preview.src}
-            title={`${app.name}, live site`}
+            title={fill(ui.liveSite, app.name)}
             className="relative h-full w-full border-0"
             onLoad={() => setReady(true)}
           />
@@ -142,13 +145,13 @@ function BrowserPage({ app }: { app: WebApp }) {
         <div>
           <dl className="grid gap-3">
             <div>
-              <dt className="text-sm font-semibold text-muted">My role</dt>
+              <dt className="text-sm font-semibold text-muted">{ui.myRole}</dt>
               <dd>
                 <Copy>{app.role}</Copy>
               </dd>
             </div>
             <div>
-              <dt className="text-sm font-semibold text-muted">Built with</dt>
+              <dt className="text-sm font-semibold text-muted">{ui.builtWith}</dt>
               <dd>{app.tech.join(", ")}</dd>
             </div>
           </dl>

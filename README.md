@@ -1,6 +1,6 @@
 # Ardit Vezaj, portfolio
 
-Portfolio of a full-stack engineer working with React Native, Next.js and NestJS. The apps run inside a working phone, the web projects open in a browser window, and the backend section walks through a real API route.
+Portfolio of a full-stack engineer working with React Native, Next.js and NestJS. The apps run inside a working phone, the web projects open in a browser window, and the backend section walks through a real API route. In English (`/`), Albanian (`/sq`) and German (`/de`).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.webp">
@@ -35,12 +35,14 @@ Open http://localhost:3000.
 
 ## Edit the content
 
-All text, links and projects are in [`src/content/site.ts`](src/content/site.ts). The types in [`src/content/types.ts`](src/content/types.ts) explain each field, and the type check tells you when something is missing.
+All text, links and projects are in [`src/content/site.ts`](src/content/site.ts), and the labels of buttons and headings in [`src/content/ui.ts`](src/content/ui.ts). The types in [`src/content/types.ts`](src/content/types.ts) explain each field, and the type check tells you when something is missing.
 
-**Placeholders.** `todo("...")` marks something that still has to be filled in and shows as a dashed box on the site. Replace the call with a normal string. To list what is left:
+**Languages.** `l("English", "Shqip", "Deutsch")` holds one text in all three languages, so a change and its translations stay together. A plain string is the same everywhere. To add a language, add it in [`src/i18n/locales.ts`](src/i18n/locales.ts) and to `l`, then copy the folder `src/app/de`; the type check lists what is still untranslated. The CV itself is in English only.
+
+**Placeholders.** `todo("...")` marks something that still has to be filled in and shows as a dashed box on the site. Replace the call with a normal text. To list what is left:
 
 ```bash
-grep -n 'todo("' src/content/site.ts
+grep -n 'todo(' src/content/site.ts
 ```
 
 **CV.** Replace `public/cv/Ardit-Vezaj-CV.pdf`. This repository is public, so use a version without a phone number or home address.
@@ -58,16 +60,26 @@ Add an entry to `mobileApps` with a PNG icon (or initials) and one of these prev
 | `recording` | Only a video exists | A video file and a poster |
 | `summary` | Nothing can be shown | A few short topics |
 
-### The embedded Task Manager
+### The embedded apps
 
-`public/apps/task-manager` is the Expo web export of [task-manager-app](https://github.com/arditvezaj/task-manager-app), built with `experiments.baseUrl` set to `/apps/task-manager`. Its routes are rewritten in [`next.config.ts`](next.config.ts).
+These folders in `public/apps` are Expo web exports, each built with `experiments.baseUrl` set to its address. [`next.config.ts`](next.config.ts) sends their inner routes to the right index page.
+
+| Folder | Source | Changes for the portfolio |
+| --- | --- | --- |
+| `task-manager` | [task-manager-app](https://github.com/arditvezaj/task-manager-app) | None |
+| `pawsition` | [pawsition](https://github.com/arditvezaj/pawsition) | Always light |
+| `car-rental` | Private | Always light, runs on its built-in sample data, signed in as a demo customer, language from `?lang=` |
+
+Exports put fonts in `assets/node_modules`, which Git ignores. Rename that folder to `assets/vendor` and replace the path in the exported files.
 
 ## Structure
 
 ```text
 src/
   content/      All text and project data
-  app/          Page, metadata, link preview image, sitemap
+  i18n/         The list of languages
+  app/          One folder per language, 404 page, sitemap
+  site/         The page, its metadata and link preview image, shared by all languages
   components/
     phone/      The phone, its home screen and app previews
     web/        Browser window
@@ -87,6 +99,8 @@ The screenshots show sample data, not real customers or reports.
 2. Deploy. Link previews and the sitemap use the Vercel address automatically.
 3. With your own domain, set `NEXT_PUBLIC_SITE_URL` (for example `https://example.com`) and deploy again.
 
-## Licences
+## Licences and credits
+
+The car photos in the Car Rental demo are from Wikimedia Commons under CC BY-SA 4.0: see [credits.txt](public/apps/car-rental/credits.txt).
 
 Mona Sans is by GitHub, under the SIL Open Font License 1.1. `src/assets/mona-sans-bold.ttf` is a reduced copy used only to draw the link preview image.

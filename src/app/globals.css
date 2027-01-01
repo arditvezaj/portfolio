@@ -178,6 +178,11 @@
     --s: 0.74;
     width: calc(417px * var(--s));
     height: calc(876px * var(--s));
+    border-radius: calc(68px * var(--s));
+    /* Here and not on the scaled phone, where Chrome can draw a seam. */
+    box-shadow:
+      0 2px 3px rgb(6 22 27 / 0.25),
+      0 35px 62px -21px rgb(6 22 27 / 0.55);
   }
   .phone {
     width: 417px;
@@ -186,9 +191,6 @@
     border-radius: 68px;
     transform: scale(var(--s));
     transform-origin: top left;
-    box-shadow:
-      0 2px 3px rgb(6 22 27 / 0.25),
-      0 40px 70px -24px rgb(6 22 27 / 0.55);
   }
   .phone::before {
     content: "";
@@ -295,6 +297,28 @@
   background: var(--c-ground);
   color: var(--c-ink);
 }
+
+/* Header menus open below their button; older browsers use the corner. */
+.menu {
+  position: fixed;
+  inset: 4rem 1rem auto auto;
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  background: var(--color-panel);
+  color: var(--color-ink);
+  box-shadow: 0 24px 50px -18px rgb(6 22 27 / 0.6);
+}
+
+@supports (top: anchor(bottom)) {
+  .menu {
+    position-anchor: auto;
+    top: calc(anchor(bottom, 3.5rem) + 0.5rem);
+    right: anchor(right, 1rem);
+  }
+}
+
 .sheet::backdrop {
   background: transparent;
 }

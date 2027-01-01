@@ -1,6 +1,6 @@
 "use client";
 
-import { jobs, mobileApps, person } from "@/content/site";
+import { useContent } from "@/content/context";
 import { useClock } from "@/lib/browser";
 import { formatMonth } from "@/lib/dates";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/brand-icons";
@@ -48,23 +48,24 @@ export function HomeScreen({
   hidden: boolean;
   onOpen: (id: string) => void;
 }) {
-  const time = useClock(person.timeZone.id);
+  const { jobs, mobileApps, person, ui, locale } = useContent();
+  const time = useClock(person.timeZone);
   const currentJob = jobs[0];
 
   const open = (id: string) => () => onOpen(id);
 
   const builtInButton = (id: BuiltInId, showName: boolean) => {
-    const app = builtInApps.find((item) => item.id === id)!;
+    const name = ui[builtInApps[id]];
     return (
       <button
         type="button"
         data-icon={id}
         onClick={open(id)}
         className={itemStyles}
-        aria-label={showName ? undefined : app.name}
+        aria-label={showName ? undefined : name}
       >
         <BuiltInIcon id={id} />
-        {showName && <span className="text-xs font-medium">{app.name}</span>}
+        {showName && <span className="text-xs font-medium whitespace-nowrap">{name}</span>}
       </button>
     );
   };
@@ -75,12 +76,12 @@ export function HomeScreen({
       onKeyDown={moveFocus}
       className="home-ink relative flex flex-col gap-6 px-4 pt-5 pb-4 md:absolute md:inset-0 md:px-6 md:pt-[70px] md:pb-[22px]"
       role="group"
-      aria-label="Home screen"
+      aria-label={ui.homeScreen}
     >
       <div className="grid grid-cols-2 gap-4">
         <div className="glass flex aspect-square flex-col justify-between rounded-[24px] p-4">
           <div>
-            <p className="text-[13px] font-medium opacity-80">Works at</p>
+            <p className="text-[13px] font-medium opacity-80">{ui.worksAt}</p>
             <p className="text-xl leading-tight font-bold">
               {currentJob.company.replace(/ L\.L\.C\.$/, "")}
             </p>
@@ -88,19 +89,17 @@ export function HomeScreen({
           <p className="text-[13px] leading-snug">
             {currentJob.role}
             <br />
-            since {formatMonth(currentJob.start)}
+            {ui.since} {formatMonth(currentJob.start, locale)}
           </p>
         </div>
         <div className="glass flex aspect-square flex-col justify-between rounded-[24px] p-4">
           <div>
-            <p className="text-[13px] font-medium opacity-80">
-              {person.timeZone.label} time
-            </p>
+            <p className="text-[13px] font-medium opacity-80">{ui.localTime}</p>
             <p className="text-[38px] leading-none font-semibold tracking-tight tabular-nums">
               {time || "\u00a0"}
             </p>
           </div>
-          <p className="text-[13px] leading-snug">Open to new roles</p>
+          <p className="text-[13px] leading-snug">{ui.openToRoles}</p>
         </div>
       </div>
 
@@ -127,7 +126,7 @@ export function HomeScreen({
             target="_blank"
             rel="noreferrer"
             className={itemStyles}
-            aria-label="LinkedIn (opens in a new tab)"
+            aria-label={`LinkedIn ${ui.newTab}`}
           >
             <GlyphIcon background="#0a66c2">
               <LinkedInIcon className="size-7" />
@@ -141,7 +140,7 @@ export function HomeScreen({
             target="_blank"
             rel="noreferrer"
             className={itemStyles}
-            aria-label="GitHub (opens in a new tab)"
+            aria-label={`GitHub ${ui.newTab}`}
           >
             <GlyphIcon background="#1f2328">
               <GitHubIcon className="size-8" />

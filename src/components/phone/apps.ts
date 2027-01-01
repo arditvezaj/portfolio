@@ -1,23 +1,20 @@
-import { mobileApps } from "@/content/site";
+import type { ClientContent } from "@/content/context";
 import type { MobileApp } from "@/content/types";
 
 /** Small apps that come with the phone. They show the CV, not projects. */
-export const builtInApps = [
-  { id: "stack", name: "Stack" },
-  { id: "settings", name: "Settings" },
-  { id: "cv", name: "CV" },
-  { id: "mail", name: "Mail" },
-] as const;
+export const builtInApps = { stack: "stack", settings: "settings", cv: "cvShort", mail: "mail" } as const;
 
-export type BuiltInId = (typeof builtInApps)[number]["id"];
+export type BuiltInId = keyof typeof builtInApps;
 
 export type OpenApp =
   | { kind: "project"; id: string; name: string; app: MobileApp }
   | { kind: "built-in"; id: BuiltInId; name: string };
 
-export function findApp(id: string | null): OpenApp | null {
+const isBuiltIn = (id: string): id is BuiltInId => id in builtInApps;
+
+export function findApp(id: string | null, { mobileApps, ui }: ClientContent): OpenApp | null {
+  if (id === null) return null;
   const app = mobileApps.find((item) => item.id === id);
   if (app) return { kind: "project", id: app.id, name: app.name, app };
-  const builtIn = builtInApps.find((item) => item.id === id);
-  return builtIn ? { kind: "built-in", ...builtIn } : null;
+  return isBuiltIn(id) ? { kind: "built-in", id, name: ui[builtInApps[id]] } : null;
 }

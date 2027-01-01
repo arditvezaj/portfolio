@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
-import { person, seo } from "@/content/site";
+import { getContent } from "@/content";
 
 export default function manifest(): MetadataRoute.Manifest {
+  const { person, seo } = getContent("en");
   return {
     name: seo.title,
     short_name: person.name,

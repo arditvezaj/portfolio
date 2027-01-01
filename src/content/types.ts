@@ -1,8 +1,24 @@
+import type { Locale } from "@/i18n/locales";
+
+/** The same text in every language. */
+export type Translations = Record<Locale, string>;
+
+/** How content is written: any text may be given once, or once per language. */
+export type Source<T> = T extends string
+  ? string extends T
+    ? T | Translations
+    : T
+  : T extends (infer Item)[]
+    ? Source<Item>[]
+    : T extends object
+      ? { [Key in keyof T]: Source<T[Key]> }
+      : T;
+
 /** Something the owner still has to provide. Rendered as a marked placeholder. */
 export type Todo = { todo: string };
 export type Text = string | Todo;
 
-export const todo = (what: string): Todo => ({ todo: what });
+export const todo = (what: string | Translations): Source<Todo> => ({ todo: what });
 export const isTodo = (value: unknown): value is Todo =>
   typeof value === "object" && value !== null && "todo" in value;
 
@@ -31,7 +47,7 @@ export type AppScreen = {
  * live web build, real screenshots, recording, or a written summary.
  */
 export type PhonePreview =
-  | { kind: "live"; src: string; background: string }
+  | { kind: "live"; src: string; background: string; clearHomeBar?: boolean }
   | { kind: "screens"; start: string; screens: AppScreen[] }
   | { kind: "recording"; src: string; poster?: string; background: string }
   | {
@@ -87,6 +103,8 @@ export type CaseStudy = {
   result: Text[];
   tech: string[];
   links: Link[];
+  /** Shown instead of a code link when the repository is private. */
+  note?: string;
 };
 
 export type Backend = {
@@ -108,4 +126,38 @@ export type Job = {
   points: string[];
   tech: string[];
   url?: string;
+};
+
+export type Person = {
+  name: string;
+  role: string;
+  headline: string;
+  intro: string;
+  email: string;
+  cv: string;
+  github: Link;
+  linkedin: Link;
+  timeZone: string;
+};
+
+export type About = {
+  text: string[];
+  education: { title: string; school: string; years: string }[];
+  languages: { name: string; level: string }[];
+  training: string[];
+};
+
+export type Site = {
+  person: Person;
+  seo: { title: string; description: string };
+  facts: { label: string; value: Text }[];
+  sections: Record<"work" | "web" | "backend" | "experience" | "skills" | "about", { title: string; lead?: string }>;
+  nav: Link[];
+  mobileApps: MobileApp[];
+  webApps: WebApp[];
+  caseStudies: CaseStudy[];
+  backends: Backend[];
+  jobs: Job[];
+  skills: { area: string; items: string[] }[];
+  about: About;
 };

@@ -3,54 +3,56 @@
 import { Check, X } from "lucide-react";
 import { useState } from "react";
 import { Landscape } from "@/components/landscape";
+import { useContent } from "@/content/context";
+import type { Ui } from "@/content/ui";
 
 /*
  * A walk through PATCH /api/reports/:id of the Emergency Call API. Guards,
  * roles, route and side effects follow src/reports in that repository. The
  * values in the bodies are examples, and nothing is sent.
  */
-type Step = { name: string; does: string };
+type Step = { name: string; does: keyof Ui };
 
 const steps: Step[] = [
-  { name: "JwtAuthGuard", does: "Is there a valid token?" },
-  { name: "RolesGuard", does: "Is this a center or an admin?" },
-  { name: "ReportsService", does: "Is this their report, and still open?" },
-  { name: "Postgres", does: "Save the change and add it to the timeline" },
+  { name: "JwtAuthGuard", does: "checkToken" },
+  { name: "RolesGuard", does: "checkRole" },
+  { name: "ReportsService", does: "checkReport" },
+  { name: "Postgres", does: "checkSave" },
 ];
 
 type Caller = {
   id: string;
-  label: string;
+  label: keyof Ui;
   /** Index of the step that refuses the request, or null when all pass. */
   stoppedAt: number | null;
   status: string;
-  meaning: string;
+  meaning: keyof Ui;
   body: object;
 };
 
 const callers: Caller[] = [
   {
     id: "anonymous",
-    label: "Nobody signed in",
+    label: "callerNobody",
     stoppedAt: 0,
     status: "401 Unauthorized",
-    meaning: "No token, so the first check ends the request.",
+    meaning: "meaningNobody",
     body: { message: "Unauthorized", statusCode: 401 },
   },
   {
     id: "user",
-    label: "A person in the app",
+    label: "callerPerson",
     stoppedAt: 1,
     status: "403 Forbidden",
-    meaning: "The token is fine, but only centers and admins may change a status.",
+    meaning: "meaningPerson",
     body: { message: "Forbidden resource", error: "Forbidden", statusCode: 403 },
   },
   {
     id: "center",
-    label: "The assigned center",
+    label: "callerCenter",
     stoppedAt: null,
     status: "200 OK",
-    meaning: "Saved. Dashboards update live and the reporter gets a push message.",
+    meaning: "meaningCenter",
     body: {
       success: true,
       data: {
@@ -64,6 +66,7 @@ const callers: Caller[] = [
 ];
 
 export function ApiWalkthrough() {
+  const { ui } = useContent();
   const [selected, setSelected] = useState(2);
   const caller = callers[selected];
   const passed = (step: number) => caller.stoppedAt === null || step < caller.stoppedAt;
@@ -76,7 +79,7 @@ export function ApiWalkthrough() {
         <div className="rim rounded-[1.25rem] p-[5px] shadow-[0_40px_70px_-28px_rgb(6_22_27/0.6)] md:rounded-[1.6rem] md:p-[7px]">
           <div className="rounded-[0.95rem] bg-panel p-4 md:rounded-[1.2rem] md:p-8">
             <fieldset>
-              <legend className="title text-xl">Who is calling?</legend>
+              <legend className="title text-xl">{ui.whoIsCalling}</legend>
               <div className="mt-3 flex flex-wrap gap-2">
                 {callers.map((item, index) => (
                   <label
@@ -91,14 +94,14 @@ export function ApiWalkthrough() {
                       onChange={() => setSelected(index)}
                       className="sr-only"
                     />
-                    {item.label}
+                    {ui[item.label]}
                   </label>
                 ))}
               </div>
             </fieldset>
 
             <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12">
-              <ol aria-label="What the API checks, in order">
+              <ol aria-label={ui.checksInOrder}>
                 {steps.map((step, index) => {
                   const reached = caller.stoppedAt === null || index <= caller.stoppedAt;
                   const ok = passed(index);
@@ -125,20 +128,20 @@ export function ApiWalkthrough() {
                             <X aria-hidden="true" className="size-5" strokeWidth={3} />
                           ))}
                         <span className="sr-only">
-                          {!reached ? "Not reached" : ok ? "Passed" : "Refused"}
+                          {!reached ? ui.notReached : ok ? ui.passed : ui.refused}
                         </span>
                       </span>
                       <div className={reached ? "" : "text-muted"}>
                         <p className="font-semibold">{step.name}</p>
-                        <p className="text-muted">{step.does}</p>
+                        <p className="text-muted">{ui[step.does]}</p>
                       </div>
                     </li>
                   );
                 })}
                 <li className="grid grid-cols-2 gap-3">
                   {[
-                    { name: "Dashboards", how: "Server-Sent Events" },
-                    { name: "Reporter's phone", how: "Expo push message" },
+                    { name: ui.dashboards, how: "Server-Sent Events" },
+                    { name: ui.reportersPhone, how: ui.pushMessage },
                   ].map((target) => (
                     <div
                       key={target.name}
@@ -146,7 +149,7 @@ export function ApiWalkthrough() {
                     >
                       <p className="font-semibold">{target.name}</p>
                       <p className="text-[0.95rem] text-muted">
-                        {delivered ? target.how : "Not told"}
+                        {delivered ? target.how : ui.notTold}
                       </p>
                     </div>
                   ))}
@@ -154,7 +157,7 @@ export function ApiWalkthrough() {
               </ol>
 
               <div className="min-w-0">
-                <h4 className="font-semibold">Request</h4>
+                <h4 className="font-semibold">{ui.request}</h4>
                 <pre className="scroll-thin mt-2 overflow-x-auto rounded-xl bg-ground p-4 font-code text-[0.875rem] leading-relaxed" tabIndex={0}>
                   {`PATCH /api/reports/a1f0c2d4-…-0001\n`}
                   {selected > 0 && "Authorization: Bearer <access_token>\n"}
@@ -162,8 +165,10 @@ export function ApiWalkthrough() {
                   <Json value={{ status: "In Progress", note: "A crew is on the way." }} />
                 </pre>
                 <div aria-live="polite">
-                  <h4 className="mt-6 font-semibold">Response: {caller.status}</h4>
-                  <p className="text-muted">{caller.meaning}</p>
+                  <h4 className="mt-6 font-semibold">
+                    {ui.response}: {caller.status}
+                  </h4>
+                  <p className="text-muted">{ui[caller.meaning]}</p>
                   <pre className="scroll-thin mt-2 overflow-x-auto rounded-xl bg-ground p-4 font-code text-[0.875rem] leading-relaxed lg:min-h-[14.5rem]" tabIndex={0}>
                     <Json value={caller.body} />
                   </pre>
@@ -171,8 +176,7 @@ export function ApiWalkthrough() {
               </div>
             </div>
             <p className="mt-6 text-[0.95rem] text-muted">
-              Route, checks and roles are the ones in the repository. The values are examples and
-              nothing is sent.
+              {ui.apiNote}
             </p>
           </div>
         </div>

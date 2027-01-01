@@ -1,13 +1,14 @@
 import { ExternalLink } from "@/components/ui/links";
-import { chartEnd, jobs } from "@/content/site";
-import { monthIndex, shortMonth } from "@/lib/dates";
-
-const first = Math.min(...jobs.map((job) => monthIndex(job.start)));
-const last = monthIndex(chartEnd);
-const percent = (month: number) => ((month - first) / (last - first)) * 100;
+import type { Content } from "@/content";
+import { chartEnd } from "@/content/site";
+import { formatMonth, monthIndex } from "@/lib/dates";
 
 /** Each job has a bar on the same scale, so overlapping jobs line up. */
-export function Experience() {
+export function Experience({ content: { jobs, ui, locale } }: { content: Content }) {
+  const first = Math.min(...jobs.map((job) => monthIndex(job.start)));
+  const last = monthIndex(chartEnd);
+  const percent = (month: number) => ((month - first) / (last - first)) * 100;
+
   return (
     <ol className="grid gap-12 md:gap-14">
       {jobs.map((job) => {
@@ -20,8 +21,12 @@ export function Experience() {
           >
             <div>
               <p className="font-semibold">
-                <time dateTime={job.start}>{shortMonth(job.start)}</time> to{" "}
-                {job.end ? <time dateTime={job.end}>{shortMonth(job.end)}</time> : "now"}
+                <time dateTime={job.start}>{formatMonth(job.start, locale, "short")}</time> {ui.to}{" "}
+                {job.end ? (
+                  <time dateTime={job.end}>{formatMonth(job.end, locale, "short")}</time>
+                ) : (
+                  ui.now
+                )}
               </p>
               <div aria-hidden="true" className="relative mt-3 h-2 max-w-[20rem] rounded-full bg-line">
                 <span
