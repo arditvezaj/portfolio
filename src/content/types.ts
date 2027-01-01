@@ -25,6 +25,7 @@ export const isTodo = (value: unknown): value is Todo =>
 export type Link = { label: string; href: string };
 
 /** A tap area on a screenshot, in percent of the image. */
+/** A part of a screenshot that opens another screen. Places are in points, on a picture 393 points wide. */
 export type Hotspot = {
   label: string;
   to: string;
@@ -38,7 +39,13 @@ export type AppScreen = {
   id: string;
   /** Describes the screen for people who can't see it. */
   alt: string;
+  /** The whole screen, including what you only see after scrolling. */
   src: string;
+  /** Height of the picture in points. */
+  height: number;
+  /** Parts of the picture that stay in place while the rest scrolls, such as the title and the tab bar. */
+  top?: number;
+  bottom?: number;
   hotspots: Hotspot[];
 };
 
@@ -48,7 +55,7 @@ export type AppScreen = {
  */
 export type PhonePreview =
   | { kind: "live"; src: string; background: string; clearHomeBar?: boolean }
-  | { kind: "screens"; start: string; screens: AppScreen[] }
+  | { kind: "screens"; start: string; background: string; screens: AppScreen[] }
   | { kind: "recording"; src: string; poster?: string; background: string }
   | {
       kind: "summary";
@@ -56,7 +63,7 @@ export type PhonePreview =
       topics: { title: string; text: string; tech: string[] }[];
     };
 
-/** Icons are PNG files, because the link preview image can only draw those. */
+/** Icons are PNG files, because the link preview image can only draw those. Letters stand in for a missing one. */
 export type AppIcon = { src: string } | { letters: string; background: string };
 
 export type MobileApp = {
@@ -78,6 +85,7 @@ export type MobileApp = {
 
 export type WebApp = {
   id: string;
+  icon: string;
   name: string;
   summary: string;
   role: Text;

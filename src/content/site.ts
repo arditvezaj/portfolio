@@ -28,8 +28,34 @@ const dashboardCode = l("Dashboard code", "Kodi i panelit", "Code des Dashboards
 const openSite = l("Open the site", "Hape faqen", "Website öffnen");
 const code = l("Code", "Kodi", "Code");
 const overview = l("Overview", "Përmbledhja", "Übersicht");
-const homeTab = l("Home tab", "Skeda Kreu", "Tab Start");
 const back = l("Back", "Kthehu", "Zurück");
+
+/** Invented names on the Arma-Fix screenshots, and the parts its screens share. */
+const armaCompanies = [
+  "Nordhang Bau AG",
+  "Seeblick Hochbau",
+  "Steinfeld Tiefbau",
+  "Brückenwerk GmbH",
+  "Alpgrund Immobilien",
+  "Rhein Montage",
+];
+const armaWorkers = [
+  "Muster Hans",
+  "Beispiel Luca",
+  "Probst Nina",
+  "Modell Arben",
+  "Vorlage Marco",
+  "Testmann Erik",
+  "Fiktiv Samuel",
+  "Demo Petra",
+];
+const armaBack = { x: 12, y: 2, w: 48, h: 48 };
+const armaTabs = (y: number) => [
+  { label: l("Sites tab", "Skeda Objektet", "Tab Objekte"), to: "home", x: 0, y, w: 98, h: 76 },
+  { label: l("Staff tab", "Skeda Stafi", "Tab Mitarbeiter"), to: "staff", x: 98, y, w: 98, h: 76 },
+  { label: l("Profile tab", "Skeda Profili", "Tab Profil"), to: "profile", x: 197, y, w: 98, h: 76 },
+  { label: l("Info tab", "Skeda Info", "Tab Info"), to: "info", x: 295, y, w: 98, h: 76 },
+];
 
 const person: Source<Site["person"]> = {
   name: "Ardit Vezaj",
@@ -216,83 +242,15 @@ const mobileApps: Source<Site["mobileApps"]> = [
       { label: apiCode, href: `${github}/ecommerce-backend` },
     ],
     previewNote: l(
-      "Real screens from the app, filled with the project's demo data. Tap the GPS watch, add it to the cart and go to checkout.",
-      "Ekrane të vërteta nga aplikacioni, me të dhënat demo të projektit. Prek orën GPS, shtoje në shportë dhe vazhdo te porosia.",
-      "Echte Bildschirme der App mit den Demodaten des Projekts. Tippen Sie auf die GPS-Uhr, legen Sie sie in den Warenkorb und gehen Sie zur Kasse.",
+      "This is the app itself, running live with a sample shop. Search, fill the cart and place an order. Nothing is charged, and everything resets when you close it.",
+      "Ky është vetë aplikacioni, që punon këtu me një dyqan shembull. Kërko, mbushe shportën dhe porosit. Asgjë nuk paguhet, dhe gjithçka fillon nga e para kur e mbyll.",
+      "Das ist die App selbst, live mit einem Beispielshop. Suchen Sie, füllen Sie den Warenkorb und bestellen Sie. Es wird nichts berechnet, und beim Schließen beginnt alles von vorn.",
     ),
     preview: {
-      kind: "screens",
-      start: "home",
-      screens: [
-        {
-          id: "home",
-          src: "/projects/ag-market/app-home.webp",
-          alt: l(
-            "AG Market home screen with a holiday sale banner, categories and featured products",
-            "Ekrani kryesor i AG Market me zbritje festash, kategori dhe produkte të zgjedhura",
-            "Startbildschirm von AG Market mit Feiertagsaktion, Kategorien und ausgewählten Produkten",
-          ),
-          hotspots: [
-            { label: l("Search products", "Kërko produkte", "Produkte suchen"), to: "shop", x: 4, y: 15.5, w: 92, h: 6.5 },
-            { label: l("Open the GPS watch", "Hape orën GPS", "GPS-Uhr öffnen"), to: "product", x: 4, y: 73, w: 44, h: 18.5 },
-            { label: l("Shop tab", "Skeda Dyqani", "Tab Shop"), to: "shop", x: 20, y: 92, w: 20, h: 6 },
-            { label: l("Cart tab", "Skeda Shporta", "Tab Warenkorb"), to: "cart", x: 60, y: 92, w: 20, h: 6 },
-          ],
-        },
-        {
-          id: "shop",
-          src: "/projects/ag-market/app-shop.webp",
-          alt: l(
-            "AG Market shop screen with filters and a grid of products",
-            "Dyqani i AG Market me filtra dhe listë produktesh",
-            "Shop von AG Market mit Filtern und Produktraster",
-          ),
-          hotspots: [
-            { label: l("Open the GPS watch", "Hape orën GPS", "GPS-Uhr öffnen"), to: "product", x: 4, y: 69.5, w: 44, h: 22 },
-            { label: homeTab, to: "home", x: 0, y: 92, w: 20, h: 6 },
-            { label: l("Cart tab", "Skeda Shporta", "Tab Warenkorb"), to: "cart", x: 60, y: 92, w: 20, h: 6 },
-          ],
-        },
-        {
-          id: "product",
-          src: "/projects/ag-market/app-product.webp",
-          alt: l(
-            "AG Market product page for a GPS watch at 249 euros, with color, quantity and an add to cart button",
-            "Faqja e një ore GPS prej 249 eurosh në AG Market, me ngjyrë, sasi dhe butonin për shportë",
-            "Produktseite einer GPS-Uhr für 249 Euro mit Farbe, Menge und Warenkorb-Button",
-          ),
-          hotspots: [
-            { label: l("Back to the shop", "Kthehu te dyqani", "Zurück zum Shop"), to: "shop", x: 1, y: 7.3, w: 11, h: 5.6 },
-            { label: l("Add to cart", "Shto në shportë", "In den Warenkorb"), to: "cart", x: 4, y: 89.4, w: 92, h: 7 },
-          ],
-        },
-        {
-          id: "cart",
-          src: "/projects/ag-market/app-cart.webp",
-          alt: l(
-            "AG Market cart with one GPS watch and two ways to check out: sign in or continue as guest",
-            "Shporta me një orë GPS dhe dy mënyra për të porositur: me llogari ose si mysafir",
-            "Warenkorb mit einer GPS-Uhr und zwei Wegen zur Kasse: anmelden oder als Gast fortfahren",
-          ),
-          hotspots: [
-            { label: l("Continue as guest", "Vazhdo si mysafir", "Als Gast fortfahren"), to: "checkout", x: 4, y: 84.3, w: 92, h: 5.8 },
-            { label: homeTab, to: "home", x: 0, y: 92, w: 20, h: 6 },
-            { label: l("Shop tab", "Skeda Dyqani", "Tab Shop"), to: "shop", x: 20, y: 92, w: 20, h: 6 },
-          ],
-        },
-        {
-          id: "checkout",
-          src: "/projects/ag-market/app-checkout.webp",
-          alt: l(
-            "AG Market guest checkout with contact and address fields and an order total including tax",
-            "Porosia si mysafir me fusha për kontakt e adresë dhe shumën me tatim",
-            "Gastbestellung mit Feldern für Kontakt und Adresse und Gesamtsumme inklusive Steuer",
-          ),
-          hotspots: [
-            { label: l("Back to the cart", "Kthehu te shporta", "Zurück zum Warenkorb"), to: "cart", x: 1, y: 7.3, w: 11, h: 5.6 },
-          ],
-        },
-      ],
+      kind: "live",
+      src: l("/apps/ag-market?lang=en", "/apps/ag-market?lang=sq", "/apps/ag-market?lang=de"),
+      background: "linear-gradient(#f7f6f2 50%, #fff 50%)",
+      clearHomeBar: true,
     },
   },
   {
@@ -317,81 +275,15 @@ const mobileApps: Source<Site["mobileApps"]> = [
       { label: apiCode, href: `${github}/emergency-call-backend` },
     ],
     previewNote: l(
-      "Real screens from the app with sample reports. Press the red button to send one. Nothing is called or sent.",
-      "Ekrane të vërteta nga aplikacioni me raporte shembull. Shtyp butonin e kuq për të dërguar një. Askush nuk thirret dhe asgjë nuk dërgohet.",
-      "Echte Bildschirme der App mit Beispielmeldungen. Drücken Sie den roten Knopf, um eine zu senden. Es wird niemand angerufen und nichts gesendet.",
+      "This is the app itself, running live with sample data. Press the red button and send a report. Nobody is called, nothing is sent and your position isn't used.",
+      "Ky është vetë aplikacioni, që punon këtu me të dhëna shembull. Shtyp butonin e kuq dhe dërgo një raport. Askush nuk thirret, asgjë nuk dërgohet dhe vendndodhja jote nuk përdoret.",
+      "Das ist die App selbst, live mit Beispieldaten und auf Englisch. Drücken Sie den roten Knopf und senden Sie eine Meldung. Es wird niemand angerufen, nichts gesendet und Ihr Standort nicht verwendet.",
     ),
     preview: {
-      kind: "screens",
-      start: "home",
-      screens: [
-        {
-          id: "home",
-          src: "/projects/emergency-call/app-home.webp",
-          alt: l(
-            "Emergency home screen with a large red report button and direct call buttons for police, ambulance and firefighters",
-            "Ekrani kryesor me një buton të madh të kuq për raportim dhe thirrje direkte për polici, ambulancë dhe zjarrfikës",
-            "Startbildschirm mit großem rotem Meldeknopf und Direktwahl für Polizei, Rettungsdienst und Feuerwehr",
-          ),
-          hotspots: [
-            { label: l("Report emergency", "Raporto emergjencën", "Notfall melden"), to: "report", x: 22, y: 29, w: 56, h: 28 },
-            { label: l("Reports tab", "Skeda Raportet", "Tab Meldungen"), to: "reports", x: 33.3, y: 90, w: 33.3, h: 7 },
-            { label: l("Settings tab", "Skeda Cilësimet", "Tab Einstellungen"), to: "settings", x: 66.7, y: 90, w: 33.3, h: 7 },
-          ],
-        },
-        {
-          id: "report",
-          src: "/projects/emergency-call/app-report.webp",
-          alt: l(
-            "Report form with the GPS position found, fire selected as the type, and a send button next to a call button",
-            "Formulari i raportit me vendndodhjen e gjetur, zjarri si lloj dhe butoni për dërgim pranë butonit për thirrje",
-            "Meldeformular mit gefundener GPS-Position, Feuer als Art und einem Senden-Knopf neben dem Anrufknopf",
-          ),
-          hotspots: [
-            { label: back, to: "home", x: 2, y: 8.5, w: 12, h: 6.5 },
-            { label: l("Send report", "Dërgo raportin", "Meldung senden"), to: "status", x: 4, y: 83.3, w: 92, h: 7.2 },
-          ],
-        },
-        {
-          id: "status",
-          src: "/projects/emergency-call/app-status.webp",
-          alt: l(
-            "Report status: help is on the way, with a call button, live location sharing and a timeline",
-            "Statusi i raportit: ndihma është rrugës, me buton për thirrje, ndarje të vendndodhjes dhe kronologji",
-            "Status der Meldung: Hilfe ist unterwegs, mit Anrufknopf, Standortfreigabe und Verlauf",
-          ),
-          hotspots: [
-            { label: l("Back to reports", "Kthehu te raportet", "Zurück zu den Meldungen"), to: "reports", x: 2, y: 8.5, w: 12, h: 6.5 },
-          ],
-        },
-        {
-          id: "reports",
-          src: "/projects/emergency-call/app-reports.webp",
-          alt: l(
-            "List of sent reports with their status: in progress, active or resolved",
-            "Lista e raporteve të dërguara me statusin: në proces, aktiv ose i zgjidhur",
-            "Liste gesendeter Meldungen mit Status: in Bearbeitung, aktiv oder gelöst",
-          ),
-          hotspots: [
-            { label: l("Open the fire report", "Hape raportin e zjarrit", "Brandmeldung öffnen"), to: "status", x: 5, y: 15, w: 90, h: 10.5 },
-            { label: homeTab, to: "home", x: 0, y: 90, w: 33.3, h: 7 },
-            { label: l("Settings tab", "Skeda Cilësimet", "Tab Einstellungen"), to: "settings", x: 66.7, y: 90, w: 33.3, h: 7 },
-          ],
-        },
-        {
-          id: "settings",
-          src: "/projects/emergency-call/app-settings.webp",
-          alt: l(
-            "Settings with emergency contacts, medical ID, dark mode and language",
-            "Cilësimet me kontaktet e emergjencës, kartelën mjekësore, pamjen e errët dhe gjuhën",
-            "Einstellungen mit Notfallkontakten, Notfallpass, Dunkelmodus und Sprache",
-          ),
-          hotspots: [
-            { label: homeTab, to: "home", x: 0, y: 90, w: 33.3, h: 7 },
-            { label: l("Reports tab", "Skeda Raportet", "Tab Meldungen"), to: "reports", x: 33.3, y: 90, w: 33.3, h: 7 },
-          ],
-        },
-      ],
+      kind: "live",
+      // The app speaks Albanian, English and Serbian.
+      src: l("/apps/emergency-call?lang=en", "/apps/emergency-call?lang=sq", "/apps/emergency-call?lang=en"),
+      background: "#f8fafc",
     },
   },
   {
@@ -412,93 +304,15 @@ const mobileApps: Source<Site["mobileApps"]> = [
     tech: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "RTK Query", "Reanimated"],
     links: [{ label: dashboardCode, href: `${github}/food-ordering-dashboard` }],
     previewNote: l(
-      "Real screens from one sample order. Pick the burger, add it and place the order. The code of the app and the API is private.",
-      "Ekrane të vërteta nga një porosi shembull. Zgjidh burgerin, shtoje dhe porosit. Kodi i aplikacionit dhe i API-së është privat.",
-      "Echte Bildschirme einer Beispielbestellung. Wählen Sie den Burger, legen Sie ihn in den Warenkorb und bestellen Sie. Der Code von App und API ist privat.",
+      "This is the app itself, running live with a sample restaurant. Order something and watch the kitchen work on it. Nothing is charged. The code of the app and the API is private.",
+      "Ky është vetë aplikacioni, që punon këtu me një restorant shembull, në anglisht. Porosit diçka dhe shiko si përgatitet. Asgjë nuk paguhet. Kodi i aplikacionit dhe i API-së është privat.",
+      "Das ist die App selbst, live mit einem Beispielrestaurant und auf Englisch. Bestellen Sie etwas und sehen Sie zu, wie es zubereitet wird. Es wird nichts berechnet. Der Code von App und API ist privat.",
     ),
     preview: {
-      kind: "screens",
-      start: "home",
-      screens: [
-        {
-          id: "home",
-          src: "/projects/quickbite/app-home.webp",
-          alt: l(
-            "QuickBite home screen with search, delivery, pickup and dine-in, offers and categories",
-            "Ekrani kryesor i QuickBite me kërkim, dërgesë, marrje dhe tavolinë, oferta dhe kategori",
-            "Startbildschirm von QuickBite mit Suche, Lieferung, Abholung und Tisch, Angeboten und Kategorien",
-          ),
-          hotspots: [
-            { label: l("Search dishes", "Kërko ushqime", "Gerichte suchen"), to: "menu", x: 5, y: 25, w: 90, h: 6.2 },
-            { label: l("Open the categories", "Hap kategoritë", "Kategorien öffnen"), to: "menu", x: 4, y: 71, w: 96, h: 14 },
-            { label: l("Menu tab", "Skeda Menyja", "Tab Menü"), to: "menu", x: 25, y: 92, w: 25, h: 6 },
-          ],
-        },
-        {
-          id: "menu",
-          src: "/projects/quickbite/app-menu.webp",
-          alt: l(
-            "QuickBite menu with filters and burgers with their prices and ratings",
-            "Menyja e QuickBite me filtra dhe burgerë me çmime e vlerësime",
-            "Menü von QuickBite mit Filtern und Burgern samt Preisen und Bewertungen",
-          ),
-          hotspots: [
-            { label: l("Open the House Smash Burger", "Hap House Smash Burger", "House Smash Burger öffnen"), to: "dish", x: 5, y: 26.5, w: 90, h: 14.5 },
-            { label: homeTab, to: "home", x: 0, y: 92, w: 25, h: 6 },
-          ],
-        },
-        {
-          id: "dish",
-          src: "/projects/quickbite/app-dish.webp",
-          alt: l(
-            "House Smash Burger for 7.90 euros with a double patty selected",
-            "House Smash Burger për 7.90 euro me mish të dyfishtë të zgjedhur",
-            "House Smash Burger für 7,90 Euro mit doppeltem Patty",
-          ),
-          hotspots: [
-            { label: l("Back to the menu", "Kthehu te menyja", "Zurück zum Menü"), to: "menu", x: 4, y: 7, w: 13, h: 6 },
-            { label: l("Add to the cart", "Shto në shportë", "In den Warenkorb"), to: "cart", x: 36, y: 89.5, w: 60, h: 7 },
-          ],
-        },
-        {
-          id: "cart",
-          src: "/projects/quickbite/app-cart.webp",
-          alt: l(
-            "Cart with one burger, a field for a discount code and the total with delivery and tax",
-            "Shporta me një burger, fushë për kod zbritjeje dhe shumën me dërgesë e tatim",
-            "Warenkorb mit einem Burger, Feld für Rabattcode und Summe mit Lieferung und Steuer",
-          ),
-          hotspots: [
-            { label: l("Back to the menu", "Kthehu te menyja", "Zurück zum Menü"), to: "menu", x: 1, y: 7, w: 12, h: 6 },
-            { label: l("Go to checkout", "Vazhdo te porosia", "Zur Kasse"), to: "checkout", x: 4, y: 89.5, w: 92, h: 7 },
-          ],
-        },
-        {
-          id: "checkout",
-          src: "/projects/quickbite/app-checkout.webp",
-          alt: l(
-            "Checkout with a sample address and contact, and a button to place the order",
-            "Porosia me adresë dhe kontakt shembull, dhe butoni për të porositur",
-            "Kasse mit Beispieladresse und Kontakt und dem Knopf zum Bestellen",
-          ),
-          hotspots: [
-            { label: l("Back to the cart", "Kthehu te shporta", "Zurück zum Warenkorb"), to: "cart", x: 1, y: 7, w: 12, h: 6 },
-            { label: l("Place order", "Porosit", "Bestellen"), to: "order", x: 4, y: 89.5, w: 92, h: 7 },
-          ],
-        },
-        {
-          id: "order",
-          src: "/projects/quickbite/app-order.webp",
-          alt: l(
-            "Order status: cooking now, with the expected time and the steps done so far",
-            "Statusi i porosisë: po gatuhet, me kohën e pritur dhe hapat e kryer",
-            "Bestellstatus: wird gerade zubereitet, mit erwarteter Zeit und erledigten Schritten",
-          ),
-          hotspots: [
-            { label: l("Back to the home tab", "Kthehu te kreu", "Zurück zum Start"), to: "home", x: 1, y: 7, w: 12, h: 6 },
-          ],
-        },
-      ],
+      kind: "live",
+      src: "/apps/quickbite",
+      background: "linear-gradient(#f6f6f3 50%, #fff 50%)",
+      clearHomeBar: true,
     },
   },
   {
@@ -525,7 +339,7 @@ const mobileApps: Source<Site["mobileApps"]> = [
   {
     id: "arma-fix",
     name: "Arma-Fix",
-    icon: { letters: "AF", background: "#2f5d8a" },
+    icon: { src: "/projects/arma-fix/icon.png" },
     tagline: l("Mobile side of a client platform", "Pjesa mobile e një platforme për klient", "Mobile Seite einer Kundenplattform"),
     summary: l(
       "The mobile app of a full-stack platform I developed and maintained for Arma-Fix AG in Switzerland, sharing one NestJS backend with a web dashboard.",
@@ -538,49 +352,219 @@ const mobileApps: Source<Site["mobileApps"]> = [
       "Full-Stack & Mobile Engineer, Mai 2024 bis Februar 2025",
     ),
     tech: ["React Native", "Expo", "Next.js", "NestJS", "PostgreSQL"],
-    links: [{ label: l("Company site", "Faqja e kompanisë", "Website der Firma"), href: "https://arma-fix.ch" }],
+    links: [{ label: l("Company site", "Faqja e kompanisë", "Website der Firma"), href: "https://armafix.ch" }],
     previewNote: l(
-      "Client work, so there is no public build here. The phone shows how the platform fits together.",
-      "Punë për klient, prandaj këtu nuk ka version publik. Telefoni tregon si lidhen pjesët e platformës.",
-      "Kundenauftrag, daher gibt es hier keine öffentliche Version. Das Handy zeigt, wie die Plattform zusammenhängt.",
+      "Real screens from the app, filled with invented companies, sites and people. Scroll and tap through them. The app belongs to the client, so the running version isn't published here.",
+      "Ekrane të vërteta nga aplikacioni, me kompani, objekte dhe njerëz të shpikur. Lëviz dhe prek nëpër to. Aplikacioni i takon klientit, prandaj versioni që punon nuk publikohet këtu.",
+      "Echte Bildschirme der App mit erfundenen Firmen, Baustellen und Personen. Scrollen und tippen Sie sich durch. Die App gehört dem Kunden, daher ist die laufende Version hier nicht veröffentlicht.",
     ),
     preview: {
-      kind: "summary",
-      missing: todo(
-        l(
-          "Add screenshots or a recording you may share",
-          "Shto pamje ose video që lejohet të ndash",
-          "Screenshots oder Aufnahme ergänzen, die gezeigt werden dürfen",
-        ),
-      ),
-      topics: [
+      kind: "screens",
+      start: "home",
+      background: "#f2f2f2",
+      screens: [
         {
-          title: l("Mobile app", "Aplikacioni mobil", "Mobile App"),
-          text: l(
-            "Developed and maintained with React Native and Expo.",
-            "Zhvilluar dhe mirëmbajtur me React Native dhe Expo.",
-            "Entwickelt und gewartet mit React Native und Expo.",
+          id: "home",
+          src: "/projects/arma-fix/app-home.webp",
+          alt: l(
+            "List of construction companies with the number of sites of each",
+            "Lista e kompanive të ndërtimit me numrin e objekteve të secilës",
+            "Liste der Bauunternehmen mit der Anzahl ihrer Objekte",
           ),
-          tech: ["React Native", "Expo", "TypeScript"],
+          height: 879,
+          top: 113,
+          bottom: 100,
+          hotspots: [
+            { label: "Nordhang Bau AG", to: "sites-1", x: 20, y: 128, w: 353, h: 94 },
+            { label: "Seeblick Hochbau", to: "sites-2", x: 20, y: 237, w: 353, h: 94 },
+            { label: "Steinfeld Tiefbau", to: "sites-3", x: 20, y: 346, w: 353, h: 94 },
+            { label: "Brückenwerk GmbH", to: "sites-4", x: 20, y: 455, w: 353, h: 94 },
+            { label: "Alpgrund Immobilien", to: "sites-5", x: 20, y: 564, w: 353, h: 94 },
+            { label: "Rhein Montage", to: "sites-6", x: 20, y: 673, w: 353, h: 94 },
+            ...armaTabs(785),
+          ],
         },
         {
-          title: l("Admin dashboard", "Paneli i administrimit", "Admin-Dashboard"),
-          text: l(
-            "An interactive Next.js dashboard for managing application data and user interactions.",
-            "Panel interaktiv me Next.js për menaxhimin e të dhënave dhe ndërveprimeve të përdoruesve.",
-            "Ein interaktives Next.js-Dashboard zur Verwaltung von Anwendungsdaten und Nutzerinteraktionen.",
+          id: "site",
+          src: "/projects/arma-fix/app-site.webp",
+          alt: l(
+            "Details of a building site and its daily reports",
+            "Detajet e një objekti dhe raportet ditore",
+            "Details einer Baustelle mit ihren Tagesrapporten",
           ),
-          tech: ["Next.js", "RTK Query", "Shadcn/ui"],
+          height: 914,
+          top: 274,
+          hotspots: [
+            { label: "Tagesrapport 14", to: "report", x: 20, y: 284, w: 353, h: 70 },
+            { label: "Lieferschein 221", to: "delivery", x: 20, y: 524, w: 353, h: 70 },
+            { label: l("Add a file", "Shto skedar", "Datei hinzufügen"), to: "add-file", x: 328, y: 186, w: 42, h: 46 },
+            { label: back, to: "sites-1", x: 20, y: 5, w: 35, h: 45 },
+          ],
         },
         {
-          title: l("API and database", "API dhe databaza", "API und Datenbank"),
-          text: l(
-            "REST APIs with NestJS that carry data securely between the apps and PostgreSQL.",
-            "REST API me NestJS që i bartin të dhënat në mënyrë të sigurt mes aplikacioneve dhe PostgreSQL.",
-            "REST-APIs mit NestJS, die Daten sicher zwischen den Apps und PostgreSQL übertragen.",
+          id: "add-file",
+          src: "/projects/arma-fix/app-add-file.webp",
+          alt: l(
+            "Choice of what to add to the site: steel list, extra work report or photo",
+            "Zgjedhja se çfarë i shtohet objektit: listë hekuri, raport ose foto",
+            "Auswahl, was zur Baustelle hinzugefügt wird: Eisenliste, Regierapport oder Foto",
           ),
-          tech: ["NestJS", "JWT", "RBAC", "PostgreSQL", "Docker"],
+          height: 798,
+          hotspots: [
+            { label: l("Close", "Mbyll", "Schließen"), to: "site", x: 323, y: 281, w: 24, h: 27 },
+          ],
         },
+        {
+          id: "report",
+          src: "/projects/arma-fix/app-report.webp",
+          alt: l(
+            "A signed daily report with the hours of each worker",
+            "Raport ditor i nënshkruar me orët e secilit punëtor",
+            "Unterschriebener Tagesrapport mit den Stunden aller Arbeiter",
+          ),
+          height: 798,
+          hotspots: [
+            { label: l("Close", "Mbyll", "Schließen"), to: "site", x: 337, y: 86, w: 24, h: 27 },
+          ],
+        },
+        {
+          id: "delivery",
+          src: "/projects/arma-fix/app-delivery.webp",
+          alt: l(
+            "A signed delivery note for steel",
+            "Fletëdërgesë e nënshkruar për hekur",
+            "Unterschriebener Lieferschein für Stahl",
+          ),
+          height: 798,
+          hotspots: [
+            { label: l("Close", "Mbyll", "Schließen"), to: "site", x: 337, y: 86, w: 24, h: 27 },
+          ],
+        },
+        {
+          id: "staff",
+          src: "/projects/arma-fix/app-staff.webp",
+          alt: l(
+            "The team as cards with photo, birthday and phone number",
+            "Ekipi si kartela me foto, ditëlindje dhe telefon",
+            "Das Team als Karten mit Foto, Geburtstag und Telefonnummer",
+          ),
+          height: 1212,
+          top: 132,
+          bottom: 100,
+          hotspots: [
+            { label: "Muster Hans", to: "worker-1", x: 18, y: 140, w: 168, h: 229 },
+            { label: "Beispiel Luca", to: "worker-2", x: 202, y: 140, w: 168, h: 229 },
+            { label: "Probst Nina", to: "worker-3", x: 18, y: 385, w: 168, h: 229 },
+            { label: "Modell Arben", to: "worker-4", x: 202, y: 385, w: 168, h: 229 },
+            { label: "Vorlage Marco", to: "worker-5", x: 18, y: 630, w: 168, h: 229 },
+            { label: "Testmann Erik", to: "worker-6", x: 202, y: 630, w: 168, h: 229 },
+            { label: "Fiktiv Samuel", to: "worker-7", x: 18, y: 875, w: 168, h: 229 },
+            { label: "Demo Petra", to: "worker-8", x: 202, y: 875, w: 168, h: 229 },
+            { label: l("Add a worker", "Shto punëtor", "Mitarbeiter hinzufügen"), to: "form-1", x: 317, y: 75, w: 41, h: 37 },
+            ...armaTabs(1118),
+          ],
+        },
+        {
+          id: "profile",
+          src: "/projects/arma-fix/app-profile.webp",
+          alt: l(
+            "Profile of the signed-in person",
+            "Profili i personit të kyçur",
+            "Profil der angemeldeten Person",
+          ),
+          height: 814,
+          top: 65,
+          bottom: 100,
+          hotspots: [
+            ...armaTabs(720),
+          ],
+        },
+        {
+          id: "info",
+          src: "/projects/arma-fix/app-info.webp",
+          alt: l(
+            "Contact details of the company",
+            "Kontaktet e kompanisë",
+            "Kontaktdaten der Firma",
+          ),
+          height: 798,
+          hotspots: [
+            ...armaTabs(704),
+          ],
+        },
+        {
+          id: "form-1",
+          src: "/projects/arma-fix/app-form-1.webp",
+          alt: l(
+            "New worker, step 1: personal details",
+            "Punëtor i ri, hapi 1: të dhënat personale",
+            "Neuer Mitarbeiter, Schritt 1: Angaben zur Person",
+          ),
+          height: 798,
+          hotspots: [
+            { label: l("Next", "Vazhdo", "Weiter"), to: "form-2", x: 280, y: 758, w: 97, h: 40 },
+            { label: l("Cancel", "Anulo", "Abbrechen"), to: "staff", x: 16, y: 758, w: 97, h: 40 },
+          ],
+        },
+        {
+          id: "form-2",
+          src: "/projects/arma-fix/app-form-2.webp",
+          alt: l(
+            "New worker, step 2: residence permit and wage",
+            "Punëtor i ri, hapi 2: leja e qëndrimit dhe paga",
+            "Neuer Mitarbeiter, Schritt 2: Aufenthaltsbewilligung und Lohn",
+          ),
+          height: 798,
+          hotspots: [
+            { label: l("Next", "Vazhdo", "Weiter"), to: "form-3", x: 280, y: 758, w: 97, h: 40 },
+            { label: back, to: "form-1", x: 16, y: 758, w: 97, h: 40 },
+          ],
+        },
+        {
+          id: "form-3",
+          src: "/projects/arma-fix/app-form-3.webp",
+          alt: l(
+            "New worker, step 3: photos and documents",
+            "Punëtor i ri, hapi 3: fotot dhe dokumentet",
+            "Neuer Mitarbeiter, Schritt 3: Fotos und Dokumente",
+          ),
+          height: 798,
+          hotspots: [
+            { label: l("Next", "Vazhdo", "Weiter"), to: "form-4", x: 280, y: 758, w: 97, h: 40 },
+            { label: back, to: "form-2", x: 16, y: 758, w: 97, h: 40 },
+          ],
+        },
+        {
+          id: "form-4",
+          src: "/projects/arma-fix/app-form-4.webp",
+          alt: l(
+            "New worker, step 4: safety rules to accept",
+            "Punëtor i ri, hapi 4: rregullat e sigurisë",
+            "Neuer Mitarbeiter, Schritt 4: Sicherheitsregeln akzeptieren",
+          ),
+          height: 798,
+          hotspots: [
+            { label: l("Confirm", "Konfirmo", "Bestätigen"), to: "staff", x: 257, y: 758, w: 120, h: 40 },
+            { label: back, to: "form-3", x: 16, y: 758, w: 97, h: 40 },
+          ],
+        },
+        ...armaCompanies.map((name, index) => ({
+          id: `sites-${index + 1}`,
+          src: `/projects/arma-fix/app-sites-${index + 1}.webp`,
+          alt: l(`Building sites of ${name}`, `Objektet e kompanisë ${name}`, `Baustellen von ${name}`),
+          height: 798,
+          hotspots: [
+            ...(index === 0 ? [{ label: "Wohnhaus Musterweg", to: "site", x: 20, y: 128, w: 353, h: 97 }] : []),
+            { label: back, to: "home", ...armaBack },
+          ],
+        })),
+        ...armaWorkers.map((name, index) => ({
+          id: `worker-${index + 1}`,
+          src: `/projects/arma-fix/app-worker-${index + 1}.webp`,
+          alt: l(`Details and documents of ${name}`, `Të dhënat dhe dokumentet: ${name}`, `Angaben und Dokumente: ${name}`),
+          height: 798,
+          hotspots: [{ label: back, to: "staff", ...armaBack }],
+        })),
       ],
     },
   },
@@ -590,6 +574,7 @@ const mobileApps: Source<Site["mobileApps"]> = [
 const webApps: Source<Site["webApps"]> = [
   {
     id: "car-rental-dashboard",
+    icon: "/projects/car-rental/icon.png",
     name: "Car Rental",
     summary: l(
       "Where a rental company plans its day: bookings to confirm, cars to hand over, a calendar for the whole fleet, prices, staff and settlements. Admins of the platform manage every company with the same dashboard.",
@@ -649,6 +634,7 @@ const webApps: Source<Site["webApps"]> = [
   },
   {
     id: "ag-market-admin",
+    icon: "/projects/ag-market/icon.png",
     name: "AG Market Admin",
     summary: l(
       "Where staff run the shop: products, stock, orders, refunds, users and roles. What each person sees depends on their permissions, and the API checks them again.",
@@ -657,7 +643,10 @@ const webApps: Source<Site["webApps"]> = [
     ),
     role: solo,
     tech: ["Next.js", "TypeScript", "TanStack Query", "Zustand", "React Hook Form", "Zod", "Tailwind CSS"],
-    links: [{ label: dashboardCode, href: `${github}/ecommerce-dashboard` }],
+    links: [
+      { label: openSite, href: "https://ag-market.vercel.app" },
+      { label: dashboardCode, href: `${github}/ecommerce-dashboard` },
+    ],
     previewNote: l(
       "Real pages running against the API with demo data.",
       "Faqe të vërteta të lidhura me API-në, me të dhëna demo.",
@@ -708,6 +697,7 @@ const webApps: Source<Site["webApps"]> = [
   },
   {
     id: "emergency-hub",
+    icon: "/projects/emergency-call/icon.png",
     name: "EmergencyHub",
     summary: l(
       "The screen an emergency center keeps open. New reports ring until somebody acknowledges them. Each one shows the place on a map, the reporter's medical ID and a direct call button.",
@@ -767,6 +757,7 @@ const webApps: Source<Site["webApps"]> = [
   },
   {
     id: "quickbite-dashboard",
+    icon: "/projects/quickbite/icon.png",
     name: "QuickBite",
     summary: l(
       "Runs a restaurant from the order to the numbers. The kitchen sees open orders live with a sound for new ones, and staff switch dishes to sold out with one click. Only admins see revenue and change the menu.",
@@ -817,6 +808,7 @@ const webApps: Source<Site["webApps"]> = [
   },
   {
     id: "nnsh-diti",
+    icon: "/projects/nnsh-diti/icon.png",
     name: "N.N.SH. DITI",
     summary: l(
       "Website of a facade and drywall company in Kosovo. On the home page a 3D house goes from bare brick to a finished facade as you scroll. Slower devices get prepared pictures of the same scenes instead.",
@@ -827,46 +819,15 @@ const webApps: Source<Site["webApps"]> = [
     tech: ["Next.js", "React 19", "TypeScript", "three.js", "Tailwind CSS"],
     links: [{ label: openSite, href: "https://www.nnsh-diti.com" }],
     previewNote: l(
-      "Pages of the public site, which is in Albanian. Open it to scroll through the 3D film.",
-      "Pamje nga faqja publike. Hape për ta parë filmin 3D duke e rrotulluar.",
-      "Seiten der öffentlichen Website auf Albanisch. Öffnen Sie sie, um durch den 3D-Film zu scrollen.",
+      "The live site, in Albanian. Scroll the home page and the house builds itself. “Open site” shows it in full size.",
+      "Faqja e vërtetë. Lëvize faqen kryesore poshtë dhe shtëpia ndërtohet vetë. Me “Hape faqen” e sheh në madhësi të plotë.",
+      "Die Live-Website, auf Albanisch. Scrollen Sie auf der Startseite, und das Haus baut sich auf. „Website öffnen“ zeigt sie in voller Größe.",
     ),
-    preview: {
-      kind: "pages",
-      address: "N.N.SH. DITI",
-      pages: [
-        {
-          label: l("Brick", "Tulla", "Rohbau"),
-          src: "/projects/nnsh-diti/web-home.webp",
-          alt: l(
-            "Home page with a 3D house in bare brick and the stages of the work below it",
-            "Faqja kryesore me një shtëpi 3D prej tulle dhe fazat e punës poshtë",
-            "Startseite mit einem 3D-Haus im Rohbau und den Arbeitsschritten darunter",
-          ),
-        },
-        {
-          label: l("Drywall", "Knauf", "Trockenbau"),
-          src: "/projects/nnsh-diti/web-drywall.webp",
-          alt: l(
-            "3D scene inside the house with a metal frame and gypsum boards on the ceiling",
-            "Skenë 3D brenda shtëpisë me konstruksion metalik dhe pllaka gipsi në tavan",
-            "3D-Szene im Haus mit Metallprofilen und Gipsplatten an der Decke",
-          ),
-        },
-        {
-          label: l("Projects", "Punimet", "Referenzen"),
-          src: "/projects/nnsh-diti/web-work.webp",
-          alt: l(
-            "Project list with filters by type of work and town",
-            "Lista e punimeve me filtra sipas llojit dhe vendit",
-            "Projektliste mit Filtern nach Arbeitsart und Ort",
-          ),
-        },
-      ],
-    },
+    preview: { kind: "live", src: "https://www.nnsh-diti.com" },
   },
   {
     id: "novel",
+    icon: "/projects/novel/icon.png",
     name: "Novel Innenausbau",
     summary: l(
       "Website of a Swiss company that builds kitchens, wardrobes and interiors. Visitors slide between sketch and finished kitchen, browse projects and request a quote with an attached file.",
@@ -908,6 +869,7 @@ const webApps: Source<Site["webApps"]> = [
   },
   {
     id: "invoice-checkout",
+    icon: "/projects/invoice-checkout/icon.png",
     name: "Invoice Checkout",
     summary: l(
       "Works out VAT and splits an order into invoices that never pass $500. All sums use whole numbers, so nothing is lost to rounding, and 500 random carts are checked against every rule in the tests.",
@@ -929,6 +891,7 @@ const webApps: Source<Site["webApps"]> = [
   },
   {
     id: "leave-calculator",
+    icon: "/projects/leave-calculator/icon.png",
     name: l("Leave calculator", "Llogaritësi i pushimit", "Urlaubsrechner"),
     summary: l(
       "Calculates annual leave under Kosovo's Labour Law, for employees, in Albanian. Every legal number sits in one file next to the article it comes from. All data stays in the browser.",
@@ -1111,10 +1074,15 @@ const caseStudies: Source<Site["caseStudies"]> = [
         "Një API e mban edhe dyqanin edhe administrimin, me teste unit dhe end-to-end dhe kontratë OpenAPI të gjeneruar.",
         "Eine API betreibt Shop und Backoffice, mit Unit- und End-to-End-Tests und einem generierten OpenAPI-Vertrag.",
       ),
-      todo(l("Add a hosted demo", "Shto një demo online", "Online-Demo ergänzen")),
+      l(
+        "The dashboard is online, and the app runs on the phone at the top of this page.",
+        "Paneli është online, dhe aplikacioni punon në telefonin në krye të kësaj faqeje.",
+        "Das Dashboard ist online, und die App läuft auf dem Handy oben auf dieser Seite.",
+      ),
     ],
     tech: ["React Native", "Expo", "Next.js", "NestJS", "Prisma", "PostgreSQL", "Docker"],
     links: [
+      { label: l("Live dashboard", "Paneli online", "Live-Dashboard"), href: "https://ag-market.vercel.app" },
       { label: l("App", "Aplikacioni", "App"), href: `${github}/ecommerce-app` },
       { label: l("Dashboard", "Paneli", "Dashboard"), href: `${github}/ecommerce-dashboard` },
       { label: "API", href: `${github}/ecommerce-backend` },
@@ -1169,7 +1137,7 @@ const caseStudies: Source<Site["caseStudies"]> = [
       l("The platform is live and in use.", "Platforma është aktive dhe në përdorim.", "Die Plattform ist live und wird genutzt."),
     ],
     tech: ["React Native", "Expo", "Next.js", "NestJS", "PostgreSQL", "Docker"],
-    links: [{ label: l("Company site", "Faqja e kompanisë", "Website der Firma"), href: "https://arma-fix.ch" }],
+    links: [{ label: l("Company site", "Faqja e kompanisë", "Website der Firma"), href: "https://armafix.ch" }],
   },
 ];
 
@@ -1394,7 +1362,7 @@ const jobs: Source<Site["jobs"]> = [
     place: l("Switzerland", "Zvicër", "Schweiz"),
     start: "2024-05",
     end: "2025-02",
-    url: "https://arma-fix.ch",
+    url: "https://armafix.ch",
     points: [
       l(
         "Developed and maintained a platform with an Expo app, a Next.js web app and a NestJS backend.",

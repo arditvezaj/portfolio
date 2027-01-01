@@ -55,8 +55,9 @@ export function WebShowcase() {
                   aria-controls="web-panel"
                   tabIndex={index === selected ? 0 : -1}
                   onClick={() => setSelected(index)}
-                  className="min-h-11 shrink-0 rounded-t-xl px-3.5 text-[0.95rem] font-medium -outline-offset-3 aria-selected:bg-panel aria-selected:font-semibold"
+                  className="flex min-h-11 shrink-0 items-center gap-2 rounded-t-xl px-3.5 text-[0.95rem] font-medium -outline-offset-3 aria-selected:bg-panel aria-selected:font-semibold"
                 >
+                  <Image src={item.icon} alt="" width={20} height={20} className="rounded-[5px]" />
                   {item.name}
                 </button>
               ))}

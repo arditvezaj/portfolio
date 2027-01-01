@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Placeholder } from "@/components/ui/placeholder";
 import { useContent } from "@/content/context";
-import type { MobileApp, PhonePreview } from "@/content/types";
+import type { AppScreen, MobileApp, PhonePreview } from "@/content/types";
 import { fill } from "@/content/ui";
 
 type PreviewOf<K extends PhonePreview["kind"]> = Extract<PhonePreview, { kind: K }>;
@@ -83,12 +83,65 @@ function LivePreview({
   );
 }
 
+type Region = { from: number; to: number };
+
+/** One slice of a screenshot, with the tap areas inside it. */
+function Slice({
+  screen,
+  region,
+  onOpen,
+}: {
+  screen: AppScreen;
+  region: Region;
+  onOpen: (id: string) => void;
+}) {
+  const points = (value: number) => `calc(${value} * var(--pt))`;
+  return (
+    <div className="relative overflow-hidden" style={{ height: points(region.to - region.from) }}>
+      <Image
+        src={screen.src}
+        alt=""
+        width={393}
+        height={screen.height}
+        sizes="(min-width: 768px) 400px, 100vw"
+        loading="eager"
+        draggable={false}
+        className="absolute left-0 w-full max-w-none"
+        style={{ top: points(-region.from), height: points(screen.height) }}
+      />
+      {screen.hotspots
+        .filter((spot) => spot.y >= region.from && spot.y < region.to)
+        .map((spot) => (
+          <button
+            key={`${spot.to}-${spot.label}`}
+            type="button"
+            className="hotspot"
+            aria-label={spot.label}
+            style={{
+              left: points(spot.x),
+              top: points(spot.y - region.from),
+              width: points(spot.w),
+              height: points(spot.h),
+            }}
+            onClick={() => onOpen(spot.to)}
+          />
+        ))}
+    </div>
+  );
+}
+
+/** Real screenshots that behave like the app: bars stay, content scrolls, buttons open the next screen. */
 function ScreensPreview({ app, preview }: { app: MobileApp; preview: PreviewOf<"screens"> }) {
   const [current, setCurrent] = useState(preview.start);
   const [hint, setHint] = useState(true);
   const area = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  /** Where each screen was scrolled to, so going back returns to the same place. */
+  const places = useRef<Record<string, number>>({});
   const moved = useRef(false);
   const screen = preview.screens.find((item) => item.id === current) ?? preview.screens[0];
+  const { top = 0, bottom = 0, height } = screen;
+  const end = height - bottom;
 
   // Tap areas show briefly at the start, and again after a tap that misses.
   useEffect(() => {
@@ -98,51 +151,49 @@ function ScreensPreview({ app, preview }: { app: MobileApp; preview: PreviewOf<"
   }, [hint]);
 
   useEffect(() => {
+    scroller.current?.scrollTo({ top: places.current[current] ?? 0 });
     if (moved.current) {
       area.current?.querySelector<HTMLElement>(".hotspot")?.focus({ preventScroll: true });
     }
   }, [current]);
 
+  // The next pictures load ahead, so a tap never shows an empty screen.
+  const next = preview.screens.filter((item) => screen.hotspots.some((spot) => spot.to === item.id));
+
+  const open = (id: string) => {
+    places.current[current] = scroller.current?.scrollTop ?? 0;
+    moved.current = true;
+    setCurrent(id);
+  };
+
   return (
-    <div className="screens-area h-full">
+    <div className="h-full md:pt-[54px]" style={{ background: preview.background }}>
       <div
         ref={area}
-        className="hotspots"
+        className="screens"
         data-hint={hint}
         onClick={(event) => {
           if (!(event.target as HTMLElement).closest(".hotspot")) setHint(true);
         }}
       >
-        {preview.screens.map((item) => (
-          <Image
-            key={item.id}
-            src={item.src}
-            alt={item.id === screen.id ? item.alt : ""}
-            aria-hidden={item.id !== screen.id}
-            fill
-            sizes="(min-width: 768px) 400px, 100vw"
-            loading="eager"
-            className={item.id === screen.id ? "" : "invisible"}
-          />
-        ))}
-        {screen.hotspots.map((spot) => (
-          <button
-            key={`${screen.id}-${spot.label}`}
-            type="button"
-            className="hotspot"
-            aria-label={spot.label}
-            style={{
-              left: `${spot.x}%`,
-              top: `${spot.y}%`,
-              width: `${spot.w}%`,
-              height: `${spot.h}%`,
-            }}
-            onClick={() => {
-              moved.current = true;
-              setCurrent(spot.to);
-            }}
-          />
-        ))}
+        {top > 0 && <Slice screen={screen} region={{ from: 0, to: top }} onOpen={open} />}
+        <div ref={scroller} className="screens-scroll">
+          <Slice key={screen.id} screen={screen} region={{ from: top, to: end }} onOpen={open} />
+        </div>
+        {bottom > 0 && <Slice screen={screen} region={{ from: end, to: height }} onOpen={open} />}
+        <div hidden>
+          {next.map((item) => (
+            <Image
+              key={item.id}
+              src={item.src}
+              alt=""
+              width={393}
+              height={item.height}
+              sizes="(min-width: 768px) 400px, 100vw"
+              loading="eager"
+            />
+          ))}
+        </div>
         <p className="sr-only" role="status">
           {app.name}: {screen.alt}
         </p>
