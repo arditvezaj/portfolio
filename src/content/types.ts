@@ -40,6 +40,7 @@ export type PhonePreview =
       topics: { title: string; text: string; tech: string[] }[];
     };
 
+/** Icons are PNG files, because the link preview image can only draw those. */
 export type AppIcon = { src: string } | { letters: string; background: string };
 
 export type MobileApp = {
@@ -76,6 +77,10 @@ export type CaseStudy = {
   id: string;
   name: string;
   context: string;
+  /** Dashboard and app screenshots shown next to the title. */
+  cover?: { web: string; app: string };
+  /** Id of the mobile app to open on the phone. */
+  appId?: string;
   problem: Text;
   work: string;
   decisions: { title: string; text: string }[];
