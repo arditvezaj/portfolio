@@ -1,5 +1,7 @@
 # Ardit Vezaj, portfolio
 
+**Live: [arditvezaj.vercel.app](https://arditvezaj.vercel.app)**
+
 Portfolio of a full-stack engineer working with React Native, Next.js and NestJS. The apps run inside a working phone, the web projects open in a browser window, and the backend section walks through a real API route. In English (`/`), Albanian (`/sq`) and German (`/de`).
 
 <picture>
@@ -106,10 +108,14 @@ The screenshots show sample data, not real customers or reports. The companies, 
 
 ## Deploy to Vercel
 
-1. Import this repository at [vercel.com/new](https://vercel.com/new). The default settings work.
-2. Deploy. Link previews and the sitemap use the Vercel address automatically.
-3. Allow the new address to embed the DITI site: add it to the list in `next.config.ts` of the `nnsh-diti` repository. Until then that tab stays empty.
-4. With your own domain, set `NEXT_PUBLIC_SITE_URL` (for example `https://example.com`) and deploy again.
+The site is on Vercel, which publishes every change on `main` by itself.
+
+To deploy your own copy, import the repository at [vercel.com/new](https://vercel.com/new) with the default settings. Link previews and the sitemap use the Vercel address automatically.
+
+To move to your own domain:
+
+1. Add the domain in Vercel, set `NEXT_PUBLIC_SITE_URL` (for example `https://example.com`) and deploy again.
+2. Add the new address to the list in `next.config.ts` of the `nnsh-diti` repository. That site only allows known addresses to embed it, so its tab stays empty otherwise.
 
 ## Licences and credits
 
