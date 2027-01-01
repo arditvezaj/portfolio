@@ -170,11 +170,11 @@ function MailApp() {
         </div>
         <div className="flex gap-3 px-4 py-3">
           <dt className="text-muted">{ui.subject}</dt>
-          <dd>{ui.interview}</dd>
+          <dd>{ui.mailSubject}</dd>
         </div>
       </dl>
       <a
-        href={`mailto:${person.email}?subject=${encodeURIComponent(ui.interview)}`}
+        href={`mailto:${person.email}?subject=${encodeURIComponent(ui.mailSubject)}`}
         className="mt-5 flex min-h-12 items-center justify-center rounded-xl bg-accent text-[17px] font-semibold text-on-accent"
       >
         {ui.writeMail}

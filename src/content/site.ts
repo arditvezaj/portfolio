@@ -85,13 +85,13 @@ const seo: Source<Site["seo"]> = {
     "Ardit Vezaj, Full-Stack-Entwickler",
   ),
   description: l(
-    "Full-stack engineer in Kosovo. React Native and Expo apps, Next.js dashboards, and NestJS APIs on PostgreSQL. Open the apps on the phone, read the case studies, download the CV.",
-    "Zhvillues full-stack në Kosovë. Aplikacione me React Native dhe Expo, panele me Next.js dhe API me NestJS e PostgreSQL. Hap aplikacionet në telefon, lexo projektet dhe shkarko CV-në.",
-    "Full-Stack-Entwickler im Kosovo. Apps mit React Native und Expo, Dashboards mit Next.js und APIs mit NestJS und PostgreSQL. Apps auf dem Handy ausprobieren, Projekte lesen, Lebenslauf herunterladen.",
+    "Full-stack engineer in Kosovo. React Native and Expo apps, Next.js dashboards, and NestJS APIs on PostgreSQL. Open the apps on the phone and see how they were built.",
+    "Zhvillues full-stack në Kosovë. Aplikacione me React Native dhe Expo, panele me Next.js dhe API me NestJS e PostgreSQL. Hap aplikacionet në telefon dhe shiko si janë ndërtuar.",
+    "Full-Stack-Entwickler im Kosovo. Apps mit React Native und Expo, Dashboards mit Next.js und APIs mit NestJS und PostgreSQL. Apps auf dem Handy ausprobieren und sehen, wie sie entstanden sind.",
   ),
 };
 
-/** The quick facts a recruiter looks for first. */
+/** The quick facts under the headline. */
 const facts: Source<Site["facts"]> = [
   {
     label: l("Now", "Tani", "Aktuell"),
@@ -103,19 +103,19 @@ const facts: Source<Site["facts"]> = [
   },
   { label: l("Based in", "Vendi", "Standort"), value: l("Kosovo", "Kosovë", "Kosovo") },
   {
-    label: l("Open to", "I hapur për", "Offen für"),
+    label: l("Builds", "Ndërton", "Entwickelt"),
     value: l(
-      "Full-stack, backend, frontend and mobile roles",
-      "Punë full-stack, backend, frontend dhe mobile",
-      "Stellen in Full-Stack, Backend, Frontend und Mobile",
+      "Mobile apps, web dashboards and APIs",
+      "Aplikacione mobile, panele web dhe API",
+      "Mobile Apps, Web-Dashboards und APIs",
     ),
   },
   {
-    label: l("Work setup", "Mënyra e punës", "Arbeitsweise"),
+    label: l("Speaks", "Flet", "Spricht"),
     value: l(
-      "On-site or remote in Kosovo, remote for other countries",
-      "Në zyrë ose nga distanca në Kosovë, nga distanca për vendet tjera",
-      "Vor Ort oder remote im Kosovo, remote für andere Länder",
+      "Albanian, English, German and some Turkish",
+      "Shqip, anglisht, gjermanisht dhe pak turqisht",
+      "Albanisch, Englisch, Deutsch und etwas Türkisch",
     ),
   },
 ];

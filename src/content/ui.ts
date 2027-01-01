@@ -42,9 +42,9 @@ const labels = {
 
   contactTitle: l("Let’s talk", "Le të flasim", "Sprechen wir"),
   contactText: l(
-    "I’m looking for a full-stack, backend, frontend or mobile role. Email is the quickest way to reach me.",
-    "Kërkoj një punë si zhvillues full-stack, backend, frontend ose mobile. Mënyra më e shpejtë për të më kontaktuar është me email.",
-    "Ich suche eine Stelle im Bereich Full-Stack, Backend, Frontend oder Mobile. Am schnellsten erreichen Sie mich per E-Mail.",
+    "Questions about a project, or something to build together? Email is the quickest way to reach me.",
+    "Ke pyetje për ndonjë projekt, apo një ide për ta ndërtuar bashkë? Mënyra më e shpejtë për të më kontaktuar është me email.",
+    "Fragen zu einem Projekt oder eine Idee, die wir zusammen umsetzen können? Am schnellsten erreichen Sie mich per E-Mail.",
   ),
   copyEmail: l("Copy email address", "Kopjo adresën e emailit", "E-Mail-Adresse kopieren"),
   copied: l("Copied", "U kopjua", "Kopiert"),
@@ -94,7 +94,7 @@ const labels = {
 
   worksAt: l("Works at", "Punon te", "Arbeitet bei"),
   localTime: l("Kosovo time", "Ora në Kosovë", "Uhrzeit im Kosovo"),
-  openToRoles: l("Open to new roles", "I hapur për punë të re", "Offen für neue Stellen"),
+  timeZone: l("Central European Time", "Koha e Evropës Qendrore", "Mitteleuropäische Zeit"),
   stack: l("Stack", "Teknologjitë", "Stack"),
   settings: l("Settings", "Cilësimet", "Einstellungen"),
   mail: l("Mail", "Posta", "Mail"),
@@ -114,7 +114,7 @@ const labels = {
   newMessage: l("New message", "Mesazh i ri", "Neue Nachricht"),
   mailTo: l("To", "Për", "An"),
   subject: l("Subject", "Tema", "Betreff"),
-  interview: l("Interview", "Intervistë", "Vorstellungsgespräch"),
+  mailSubject: l("Hello Ardit", "Përshëndetje Ardit", "Hallo Ardit"),
   writeMail: l("Write in your mail app", "Shkruaj me email", "In Ihrer Mail-App schreiben"),
 
   whoIsCalling: l("Who is calling?", "Kush po e thërret API-në?", "Wer ruft an?"),
