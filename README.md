@@ -13,8 +13,8 @@ The personal site of Ardit Vezaj, a full-stack engineer working with React Nativ
 
 ## What's inside
 
-- **A phone you can use.** Six apps run in it as real web builds on sample data. Scroll, tap, order, book or play. Arma-Fix, which belongs to a client, is shown with screens you can tap through.
-- **A browser window** with five dashboards, two company websites and two live tools.
+- **A phone you can use.** Seven apps run in it as real web builds on sample data. Scroll, tap, order, book or play. Arma-Fix, which belongs to a client, is shown with screens you can tap through.
+- **A browser window** with five dashboards, two company websites, two live tools and a launch browser.
 - **A walkthrough of an API route,** from the request to the answer.
 - **Three languages,** each a page of its own, with one place for all texts.
 - **Dark first.** A button switches to light, and the phone's settings can follow the device.
@@ -33,10 +33,12 @@ The personal site of Ardit Vezaj, a full-stack engineer working with React Nativ
 | QuickBite | Restaurant orders, from the table to the kitchen | App, dashboard, API | [Dashboard](https://github.com/arditvezaj/food-ordering-dashboard) |
 | Pawsition | Logic puzzle with a new level every day | Game | [Game](https://github.com/arditvezaj/pawsition) |
 | Tasks | Task manager that works offline | App | [App](https://github.com/arditvezaj/task-manager-app) |
+| Movie Discovery | Films by category, with search and saved details | App | [App](https://github.com/arditvezaj/movie-discovery-app) |
 | N.N.SH. DITI | Company website with a 3D house that builds itself. [Open the site](https://www.nnsh-diti.com) | Website | Private |
 | Novel Innenausbau | Website of a Swiss interior builder. [Open the site](https://www.novel-ag.ch) | Website | Private |
 | Invoice Checkout | VAT and invoice splitting without rounding errors. [Open it](https://invoice-checkout.vercel.app) | Web tool | [Code](https://github.com/arditvezaj/invoice-checkout) |
 | Leave calculator | Annual leave under Kosovo's Labour Law. [Open it](https://kosovo-leave-calculator.vercel.app) | Web tool | [Code](https://github.com/arditvezaj/kosovo-leave-calculator) |
+| SpaceX Explorer | 205 launches to search, filter and save | Website | [Code](https://github.com/arditvezaj/spacex-explorer) |
 
 ## How it's built
 
@@ -96,6 +98,7 @@ These folders in `public/apps` are Expo web exports, each built with `experiment
 | Folder | Source | Changes for the portfolio |
 | --- | --- | --- |
 | `task-manager` | [task-manager-app](https://github.com/arditvezaj/task-manager-app) | None |
+| `movie-discovery` | [movie-discovery-app](https://github.com/arditvezaj/movie-discovery-app) | Invented films instead of TMDB, so no key is needed |
 | `ag-market` | [ecommerce-app](https://github.com/arditvezaj/ecommerce-app) | Always light, sample shop with drawn product pictures, signed in as a sample customer, language from `?lang=`, no staff mode |
 | `emergency-call` | [emergency-call-app](https://github.com/arditvezaj/emergency-call-app) | Always light, sample reports, a fixed position instead of the visitor's, call and text links switched off, language from `?lang=` |
 | `quickbite` | Private | Always light, sample restaurant, signed in as a demo guest |
