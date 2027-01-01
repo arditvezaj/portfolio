@@ -1,0 +1,202 @@
+"use client";
+
+import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Placeholder } from "@/components/ui/placeholder";
+import type { MobileApp, PhonePreview } from "@/content/types";
+
+type PreviewOf<K extends PhonePreview["kind"]> = Extract<PhonePreview, { kind: K }>;
+
+/** Shows the best preview an app has. The content file decides which one. */
+export function ProjectPreview({ app, onEscape }: { app: MobileApp; onEscape: () => void }) {
+  const { preview } = app;
+  switch (preview.kind) {
+    case "live":
+      return <LivePreview app={app} preview={preview} onEscape={onEscape} />;
+    case "screens":
+      return <ScreensPreview app={app} preview={preview} />;
+    case "recording":
+      return (
+        <div className="flex h-full items-center" style={{ background: preview.background }}>
+          <video
+            className="h-full w-full object-contain"
+            src={preview.src}
+            poster={preview.poster}
+            controls
+            playsInline
+            muted
+            preload="metadata"
+            aria-label={`Recording of ${app.name}`}
+          />
+        </div>
+      );
+    case "summary":
+      return <SummaryPreview app={app} preview={preview} />;
+  }
+}
+
+function LivePreview({
+  app,
+  preview,
+  onEscape,
+}: {
+  app: MobileApp;
+  preview: PreviewOf<"live">;
+  onEscape: () => void;
+}) {
+  const [ready, setReady] = useState(false);
+
+  return (
+    <div className="relative h-full md:pt-[54px]" style={{ background: preview.background }}>
+      {!ready && (
+        <p role="status" className="absolute inset-0 grid place-items-center text-[15px] text-[#3c4a52]">
+          Starting {app.name}…
+        </p>
+      )}
+      <iframe
+        src={preview.src}
+        title={`${app.name}, running live`}
+        className="relative h-full w-full border-0"
+        onLoad={(event) => {
+          setReady(true);
+          // Key presses inside the frame don't reach the page on their own.
+          // Capture, because text fields in the app stop them from bubbling.
+          try {
+            event.currentTarget.contentWindow?.addEventListener(
+              "keydown",
+              (key) => {
+                if (key.key === "Escape") onEscape();
+              },
+              true,
+            );
+          } catch {
+            // Another origin: the home bar still closes the app.
+          }
+        }}
+      />
+    </div>
+  );
+}
+
+function ScreensPreview({ app, preview }: { app: MobileApp; preview: PreviewOf<"screens"> }) {
+  const [current, setCurrent] = useState(preview.start);
+  const [hint, setHint] = useState(true);
+  const area = useRef<HTMLDivElement>(null);
+  const moved = useRef(false);
+  const screen = preview.screens.find((item) => item.id === current) ?? preview.screens[0];
+
+  // Tap areas show briefly at the start, and again after a tap that misses.
+  useEffect(() => {
+    if (!hint) return;
+    const timer = setTimeout(() => setHint(false), 1400);
+    return () => clearTimeout(timer);
+  }, [hint]);
+
+  useEffect(() => {
+    if (moved.current) {
+      area.current?.querySelector<HTMLElement>(".hotspot")?.focus({ preventScroll: true });
+    }
+  }, [current]);
+
+  return (
+    <div className="screens-area h-full">
+      <div
+        ref={area}
+        className="hotspots"
+        data-hint={hint}
+        onClick={(event) => {
+          if (!(event.target as HTMLElement).closest(".hotspot")) setHint(true);
+        }}
+      >
+        {preview.screens.map((item) => (
+          <Image
+            key={item.id}
+            src={item.src}
+            alt={item.id === screen.id ? item.alt : ""}
+            aria-hidden={item.id !== screen.id}
+            fill
+            sizes="(min-width: 768px) 400px, 100vw"
+            loading="eager"
+            className={item.id === screen.id ? "" : "invisible"}
+          />
+        ))}
+        {screen.hotspots.map((spot) => (
+          <button
+            key={`${screen.id}-${spot.label}`}
+            type="button"
+            className="hotspot"
+            aria-label={spot.label}
+            style={{
+              left: `${spot.x}%`,
+              top: `${spot.y}%`,
+              width: `${spot.w}%`,
+              height: `${spot.h}%`,
+            }}
+            onClick={() => {
+              moved.current = true;
+              setCurrent(spot.to);
+            }}
+          />
+        ))}
+        <p className="sr-only" role="status">
+          {app.name}: {screen.alt}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function SummaryPreview({ app, preview }: { app: MobileApp; preview: PreviewOf<"summary"> }) {
+  const [topic, setTopic] = useState<number | null>(null);
+  const open = topic === null ? null : preview.topics[topic];
+
+  return (
+    <div className="ios scroll-thin h-full overflow-y-auto px-4 pt-4 pb-12 md:pt-[62px]">
+      {open ? (
+        <>
+          <button
+            type="button"
+            autoFocus
+            onClick={() => setTopic(null)}
+            className="-ml-2 flex min-h-11 items-center text-[17px] text-(--ios-tint)"
+          >
+            <ChevronLeft aria-hidden="true" className="size-6" />
+            {app.name}
+          </button>
+          <h3 className="mt-2 text-[28px] leading-tight font-bold">{open.title}</h3>
+          <p className="mt-3 text-[17px]">{open.text}</p>
+          <ul className="mt-6 divide-y divide-(--ios-sep) rounded-xl bg-(--ios-row) px-4">
+            {open.tech.map((item) => (
+              <li key={item} className="py-3 text-[17px]">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <>
+          <h3 className="mt-6 text-[34px] leading-tight font-bold">{app.name}</h3>
+          <p className="mt-2 text-[15px] text-muted">
+            One platform, three parts. Choose one.
+          </p>
+          <ul className="mt-5 divide-y divide-(--ios-sep) overflow-hidden rounded-xl bg-(--ios-row)">
+            {preview.topics.map((item, index) => (
+              <li key={item.title}>
+                <button
+                  type="button"
+                  onClick={() => setTopic(index)}
+                  className="flex min-h-14 w-full items-center justify-between px-4 text-left text-[17px] active:bg-(--ios-sep)"
+                >
+                  {item.title}
+                  <ChevronRight aria-hidden="true" className="size-5 text-muted" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <Placeholder value={preview.missing} className="mt-6 w-full p-4! text-[15px]" />
+        </>
+      )}
+    </div>
+  );
+}
