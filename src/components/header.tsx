@@ -1,4 +1,3 @@
-import { Download } from "lucide-react";
 import type { Content } from "@/content";
 import { LanguageMenu } from "./language-menu";
 import { MobileMenu } from "./mobile-menu";
@@ -28,17 +27,6 @@ export function Header({ content: { nav, person, ui, locale } }: { content: Cont
         <div className="flex items-center gap-1 sm:gap-2">
           <LanguageMenu locale={locale} ui={ui} />
           <ThemeToggle />
-          <a
-            href={person.cv}
-            download
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-4 font-semibold text-ground"
-          >
-            <Download aria-hidden="true" className="size-4" />
-            <span className="max-sm:sr-only">{ui.downloadCvShort}</span>
-            <span aria-hidden="true" className="sm:hidden">
-              {ui.cvShort}
-            </span>
-          </a>
           <MobileMenu />
         </div>
       </div>

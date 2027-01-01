@@ -43,7 +43,7 @@ export function SiteLayout({ locale, children }: { locale: Locale; children: Rea
         </a>
         <LandscapeDefs />
         <ContentProvider
-          value={{ locale, ui, person, nav, mobileApps, webApps, jobs, skills, about }}
+          value={{ locale, ui, person, nav, mobileApps, webApps, jobs, skills }}
         >
           {children}
         </ContentProvider>

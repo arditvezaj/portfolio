@@ -113,12 +113,11 @@ export function HomeScreen({
           </li>
         ))}
         <li>{builtInButton("stack", true)}</li>
-        <li>{builtInButton("settings", true)}</li>
       </ul>
 
       <ul className="glass mt-10 grid grid-cols-4 rounded-[30px] px-2 py-3.5 md:mt-auto md:-mx-2.5">
         <li>{builtInButton("mail", false)}</li>
-        <li>{builtInButton("cv", false)}</li>
+        <li>{builtInButton("settings", false)}</li>
         <li>
           <a
             data-icon="linkedin"

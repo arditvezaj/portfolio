@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Download } from "lucide-react";
+import { Check } from "lucide-react";
 import { useState } from "react";
 import { CopyEmail } from "@/components/copy-email";
 import { LanguageLinks } from "@/components/language-links";
@@ -16,7 +16,7 @@ const group = "divide-y divide-(--ios-sep) overflow-hidden rounded-xl bg-(--ios-
 const groupLabel = "mt-6 mb-2 px-1 text-[15px] font-semibold text-muted";
 
 export function BuiltInApp({ id }: { id: BuiltInId }) {
-  const Content = { stack: Stack, settings: SettingsApp, cv: Cv, mail: MailApp }[id];
+  const Content = { stack: Stack, settings: SettingsApp, mail: MailApp }[id];
   return (
     <div className="ios scroll-thin h-full overflow-y-auto px-4 pt-5 pb-12 md:pt-[66px]">
       <Content />
@@ -105,55 +105,6 @@ function SettingsApp() {
       <nav className={`${group} text-[17px]`} aria-label={ui.language}>
         <LanguageLinks current={locale} />
       </nav>
-    </>
-  );
-}
-
-function Cv() {
-  const { person, jobs, about, ui, locale } = useContent();
-  return (
-    <>
-      <h3 className={heading}>{person.name}</h3>
-      <p className="text-[17px]">{person.role}</p>
-      <a
-        href={person.cv}
-        download
-        className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent text-[17px] font-semibold text-on-accent"
-      >
-        <Download aria-hidden="true" className="size-5" />
-        {ui.downloadCv}
-      </a>
-      <p className={groupLabel}>{ui.experience}</p>
-      <ul className={group}>
-        {jobs.map((job) => (
-          <li key={job.company} className="px-4 py-3">
-            <p className="text-[17px] leading-snug font-medium">{job.role}</p>
-            <p className="text-[15px]">{job.company}</p>
-            <p className="text-[15px] text-muted">
-              {formatMonth(job.start, locale)} {ui.to}{" "}
-              {job.end ? formatMonth(job.end, locale) : ui.now}
-            </p>
-          </li>
-        ))}
-      </ul>
-      <p className={groupLabel}>{ui.education}</p>
-      <ul className={group}>
-        {about.education.map((item) => (
-          <li key={item.title} className="px-4 py-3">
-            <p className="text-[17px] leading-snug font-medium">{item.title}</p>
-            <p className="text-[15px] text-muted">{item.years}</p>
-          </li>
-        ))}
-      </ul>
-      <p className={groupLabel}>{ui.languages}</p>
-      <ul className={group}>
-        {about.languages.map((item) => (
-          <li key={item.name} className="flex justify-between px-4 py-3 text-[17px]">
-            {item.name}
-            <span className="text-muted">{item.level}</span>
-          </li>
-        ))}
-      </ul>
     </>
   );
 }
