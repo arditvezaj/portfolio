@@ -47,10 +47,7 @@ export const facts: { label: string; value: Text }[] = [
   { label: "Now", value: "Frontend & Mobile Engineer at UNISOFT" },
   { label: "Based in", value: "Kosovo" },
   { label: "Open to", value: "Full-stack, backend, frontend and mobile roles" },
-  {
-    label: "Availability",
-    value: todo("Add notice period and remote or on-site preference"),
-  },
+  { label: "Work setup", value: "On-site or remote in Kosovo, remote for other countries" },
 ];
 
 export const mobileApps: MobileApp[] = [
@@ -451,7 +448,7 @@ export const caseStudies: CaseStudy[] = [
         text: "Mobile, web and backend share one language, with Redux Toolkit and RTK Query on the client side.",
       },
     ],
-    result: [todo("Add the outcome for Arma-Fix, such as users, time saved or launch date")],
+    result: ["The platform is live and in use."],
     tech: ["React Native", "Expo", "Next.js", "NestJS", "PostgreSQL", "Docker"],
     links: [{ label: "Company site", href: "https://arma-fix.ch" }],
   },
