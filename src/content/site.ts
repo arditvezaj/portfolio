@@ -723,9 +723,9 @@ const webApps: Source<Site["webApps"]> = [
           label: overview,
           src: "/projects/emergency-call/web-overview.webp",
           alt: l(
-            "EmergencyHub overview with open reports, response time and charts",
-            "Përmbledhja e EmergencyHub me raporte të hapura, kohë reagimi dhe grafikë",
-            "Übersicht von EmergencyHub mit offenen Meldungen, Reaktionszeit und Diagrammen",
+            "EmergencyHub overview with the open emergencies in a list and on a map, most urgent first",
+            "Përmbledhja e EmergencyHub me emergjencat e hapura në listë dhe në hartë, më urgjentet në krye",
+            "Übersicht von EmergencyHub mit den offenen Notfällen als Liste und auf der Karte, die dringendsten zuerst",
           ),
         },
         {
