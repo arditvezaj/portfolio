@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- Satori draws this, not a browser. */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 import { getContent } from "@/content";
 import type { Locale } from "@/i18n/locales";
@@ -19,13 +20,13 @@ const landscape = (x: number, y: number, width: number, height: number) =>
 /** The picture shown when a link to the site is shared. */
 export async function ogImage(locale: Locale) {
   const { mobileApps, person } = getContent(locale);
-  const font = await readFile(join(process.cwd(), "src/assets/mona-sans-bold.ttf"));
+  const font = Buffer.from(await readFont(), "base64");
 
   const icons = await Promise.all(
     // The phone is cut off at the bottom, so there is room for six.
     mobileApps.slice(0, 6).map(async ({ id, icon }) =>
       "src" in icon
-        ? { id, src: await iconData(icon.src), letters: "", background: "#fff" }
+        ? { id, src: await readIcon(id), letters: "", background: "#fff" }
         : { id, src: "", ...icon },
     ),
   );
@@ -133,7 +134,19 @@ export async function ogImage(locale: Locale) {
   );
 }
 
-async function iconData(src: string) {
-  const file = await readFile(join(process.cwd(), "public", src));
+// Cached, so the pictures are drawn during the build. The paths are spelled out
+// as far as possible, because the build packs every file they could match.
+async function readFont() {
+  "use cache";
+  cacheLife("max");
+  const file = await readFile(join(process.cwd(), "src/assets/mona-sans-bold.ttf"));
+  return file.toString("base64");
+}
+
+/** The icon in the folder named like the app. */
+async function readIcon(id: string) {
+  "use cache";
+  cacheLife("max");
+  const file = await readFile(join(process.cwd(), "public/projects", id, "icon.png"));
   return `data:image/png;base64,${file.toString("base64")}`;
 }
