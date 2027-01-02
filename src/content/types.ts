@@ -58,7 +58,14 @@ export type AppScreen = {
  * live web build, real screenshots, recording, or a written summary.
  */
 export type PhonePreview =
-  | { kind: "live"; src: string; background: string; clearHomeBar?: boolean }
+  | {
+      kind: "live";
+      src: string;
+      background: string;
+      clearHomeBar?: boolean;
+      /** The app sets its theme-color and page background per screen, and the phone follows. */
+      followsColors?: boolean;
+    }
   | { kind: "screens"; start: string; background: string; screens: AppScreen[] }
   | { kind: "recording"; src: string; poster?: string; background: string }
   | {

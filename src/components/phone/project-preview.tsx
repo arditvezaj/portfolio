@@ -39,6 +39,14 @@ export function ProjectPreview({ app, onEscape }: { app: MobileApp; onEscape: ()
   }
 }
 
+/** Dark or white, whichever reads better on a #rrggbb or rgb() color. */
+function inkOn(color: string) {
+  const [r, g, b] = color.startsWith("#")
+    ? [1, 3, 5].map((at) => parseInt(color.slice(at, at + 2), 16))
+    : (color.match(/\d+/g) ?? []).map(Number);
+  return 0.299 * r + 0.587 * g + 0.114 * b > 140 ? "#10181b" : "#ffffff";
+}
+
 function LivePreview({
   app,
   preview,
@@ -50,9 +58,38 @@ function LivePreview({
 }) {
   const { ui } = useContent();
   const [ready, setReady] = useState(false);
+  const frame = useRef<HTMLDivElement>(null);
+  const [top, setTop] = useState<string>();
+  const { followsColors } = preview;
+
+  useEffect(() => {
+    const app = ready && followsColors && frame.current?.querySelector("iframe")?.contentDocument;
+    const phone = frame.current?.closest<HTMLElement>(".phone-screen");
+    if (!app || !phone) return;
+    const follow = () => {
+      const color = app.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.content;
+      if (!color) return;
+      setTop(color);
+      phone.style.setProperty("--app-top-ink", inkOn(color));
+      phone.style.setProperty("--app-bottom-ink", inkOn(getComputedStyle(app.body).backgroundColor));
+    };
+    follow();
+    const observer = new MutationObserver(follow);
+    observer.observe(app.head, { childList: true, subtree: true, attributeFilter: ["content"] });
+    observer.observe(app.body, { attributeFilter: ["style"] });
+    return () => {
+      observer.disconnect();
+      phone.style.removeProperty("--app-top-ink");
+      phone.style.removeProperty("--app-bottom-ink");
+    };
+  }, [ready, followsColors]);
 
   return (
-    <div className={`relative h-full md:pt-[54px] ${preview.clearHomeBar ? "md:pb-5" : ""}`} style={{ background: preview.background }}>
+    <div
+      ref={frame}
+      className={`relative h-full md:pt-[54px] ${preview.clearHomeBar ? "md:pb-5" : ""}`}
+      style={{ background: top ?? preview.background }}
+    >
       {!ready && (
         <p role="status" className="absolute inset-0 grid place-items-center text-[15px] text-[#3c4a52]">
           {fill(ui.starting, app.name)}
