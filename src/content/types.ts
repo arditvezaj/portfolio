@@ -3,12 +3,14 @@ import type { Locale } from "@/i18n/locales";
 /** The same text in every language. */
 export type Translations = Record<Locale, string>;
 
-/** How content is written: any text may be given once, or once per language. */
+/** How content is written: any text or number may be given once, or once per language. */
 export type Source<T> = T extends string
   ? string extends T
     ? T | Translations
     : T
-  : T extends (infer Item)[]
+  : T extends number
+    ? T | Record<Locale, number>
+    : T extends (infer Item)[]
     ? Source<Item>[]
     : T extends object
       ? { [Key in keyof T]: Source<T[Key]> }
@@ -24,10 +26,10 @@ export const isTodo = (value: unknown): value is Todo =>
 
 export type Link = { label: string; href: string };
 
-/** A tap area on a screenshot, in percent of the image. */
 /** A part of a screenshot that opens another screen. Places are in points, on a picture 393 points wide. */
 export type Hotspot = {
   label: string;
+  /** Id of the screen, or "back" for the one before. */
   to: string;
   x: number;
   y: number;
@@ -46,6 +48,8 @@ export type AppScreen = {
   /** Parts of the picture that stay in place while the rest scrolls, such as the title and the tab bar. */
   top?: number;
   bottom?: number;
+  /** A black screen, such as an opened photo. The clock turns white. */
+  dark?: boolean;
   hotspots: Hotspot[];
 };
 

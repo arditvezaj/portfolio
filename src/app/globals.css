@@ -265,6 +265,13 @@
   overscroll-behavior: contain;
   scrollbar-width: none;
 }
+/* An opened photo: black up to the clock, which turns white. */
+.dark-screen {
+  background: #11181a;
+}
+.phone-screen:has(.dark-screen) .phone-only {
+  color: #fff;
+}
 .hotspot {
   position: absolute;
   border-radius: 12px;
