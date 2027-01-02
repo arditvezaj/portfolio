@@ -25,13 +25,14 @@ export function BuiltInApp({ id }: { id: BuiltInId }) {
 }
 
 const normalize = (name: string) => name.toLowerCase().replace(/\.js$/, "");
+const has = (tech: string[], skill: string) => tech.some((item) => normalize(item) === normalize(skill));
 const usedAt = (skill: string, jobs: Job[]) =>
-  jobs.filter((job) => job.tech.some((item) => normalize(item) === normalize(skill)));
+  jobs.filter((job) => has([...job.tech, ...(job.moreTech ?? [])], skill));
 
 /** Technologies from the work history. Pick one to see the jobs it was used in. */
 function Stack() {
   const { skills, jobs, ui, locale } = useContent();
-  const items = skills.flatMap((area) => area.items).filter((item) => usedAt(item, jobs).length > 0);
+  const items = skills.flatMap((area) => area.items).filter((item) => jobs.some((job) => has(job.tech, item)));
   const [selected, setSelected] = useState(items[0]);
   const matches = usedAt(selected, jobs);
 
