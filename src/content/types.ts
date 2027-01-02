@@ -137,6 +137,8 @@ export type Job = {
   end?: string;
   points: string[];
   tech: string[];
+  /** Also used there, but only counted in the phone's Stack app. */
+  moreTech?: string[];
   url?: string;
 };
 

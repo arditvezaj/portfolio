@@ -110,9 +110,9 @@ const sections: Source<Site["sections"]> = {
   web: {
     title: l("Web apps and sites", "Aplikacione dhe faqe web", "Web-Apps und Websites"),
     lead: l(
-      "Five dashboards, two company websites and two live tools. Switch tabs to see them.",
-      "Pesë panele, dy faqe kompanish dhe dy vegla që punojnë këtu. Ndërro skedat për t'i parë.",
-      "Fünf Dashboards, zwei Firmen-Websites und zwei Live-Tools. Wechseln Sie die Tabs, um sie anzusehen.",
+      "Five dashboards, two company websites and three live tools. Switch tabs to see them.",
+      "Pesë panele, dy faqe kompanish dhe tri vegla që punojnë këtu. Ndërro skedat për t'i parë.",
+      "Fünf Dashboards, zwei Firmen-Websites und drei Live-Tools. Wechseln Sie die Tabs, um sie anzusehen.",
     ),
   },
   backend: { title: l("Backend work", "Puna në backend", "Backend-Arbeit") },
@@ -1249,6 +1249,7 @@ const jobs: Source<Site["jobs"]> = [
       ),
     ],
     tech: ["React", "React Native", "Expo", "TypeScript", "RTK Query", "TanStack Query", "Push Notifications"],
+    moreTech: ["Redux Toolkit", "Tailwind CSS", "Radix UI"],
   },
   {
     company: "Ombrella Tech L.L.C.",
@@ -1275,6 +1276,7 @@ const jobs: Source<Site["jobs"]> = [
       ),
     ],
     tech: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Radix UI", "Chakra UI"],
+    moreTech: ["RTK Query", "Tailwind CSS"],
   },
   {
     company: "Arma-Fix AG",
@@ -1301,6 +1303,7 @@ const jobs: Source<Site["jobs"]> = [
       ),
     ],
     tech: ["React Native", "Next.js", "NestJS", "PostgreSQL", "JWT", "RBAC", "Docker"],
+    moreTech: ["TypeScript", "React", "Expo", "Redux Toolkit", "RTK Query", "Tailwind CSS", "Radix UI"],
   },
   {
     company: "Rockapps L.L.C.",
@@ -1323,6 +1326,7 @@ const jobs: Source<Site["jobs"]> = [
       ),
     ],
     tech: ["React", "React Native", "Vue.js", "Next.js", "Tailwind CSS", "Material UI"],
+    moreTech: ["TypeScript", "Expo"],
   },
   {
     company: "Distance Academia",
