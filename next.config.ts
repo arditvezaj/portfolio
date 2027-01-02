@@ -27,6 +27,16 @@ const nextConfig: NextConfig = {
       })),
     };
   },
+  // The CV had another file name before, so links to it still work.
+  async redirects() {
+    return [
+      {
+        source: "/cv/Ardit-Vezaj-CV.pdf",
+        destination: "/cv/ArditVezaj_CV.pdf",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

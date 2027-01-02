@@ -76,7 +76,7 @@ All text, links and projects are in [`src/content/site.ts`](src/content/site.ts)
 grep -n 'todo(' src/content/site.ts
 ```
 
-**CV.** Replace `public/cv/Ardit-Vezaj-CV.pdf`. This repository is public, so use a version without a phone number or home address.
+**CV.** Replace `public/cv/ArditVezaj_CV.pdf`. This repository is public, so use a version without a home address. The phone number is fine, since the contact section shows it too.
 
 **Experience chart.** When time passes, move `chartEnd` in `site.ts` forward.
 

@@ -45,7 +45,7 @@ const person: Source<Site["person"]> = {
   ),
   email: "arditvezaj1@gmail.com",
   phone: "+383 45 574 288",
-  cv: "/cv/Ardit-Vezaj-CV.pdf",
+  cv: "/cv/ArditVezaj_CV.pdf",
   github: { label: "GitHub", href: github },
   linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/in/arditvezaj" },
   /** Used for the clock on the phone. */
