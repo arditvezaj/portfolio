@@ -333,7 +333,7 @@ const mobileApps: Source<Site["mobileApps"]> = [
       "Ky është vetë aplikacioni, që punon këtu në anglisht. Filmat janë të shpikur, prandaj punon pa shërbimin TMDB.",
       "Das ist die App selbst, live und auf Englisch. Die Filme sind erfunden, daher läuft sie ohne den Dienst TMDB.",
     ),
-    preview: { kind: "live", src: "/apps/movie-discovery", background: "#f2f2f2" },
+    preview: { kind: "live", src: "/apps/movie-discovery", background: "#f3f7f4", followsColors: true },
   },
   {
     id: "arma-fix",

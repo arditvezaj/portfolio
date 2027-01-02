@@ -147,7 +147,7 @@ export function Phone({
               shown === null
                 ? "home-ink"
                 : shown.kind === "project" && shown.app.preview.kind !== "summary"
-                  ? "text-[#10181b]"
+                  ? "text-(--app-top-ink,#10181b)"
                   : "text-ink"
             }
           />
@@ -157,7 +157,7 @@ export function Phone({
               aria-label={ui.goHome}
               className={`phone-only absolute bottom-0 left-1/2 z-10 h-7 w-[210px] -translate-x-1/2 touch-none rounded-full ${
                 shown.kind === "project" && shown.app.preview.kind !== "summary"
-                  ? "text-[#10181b]"
+                  ? "text-(--app-bottom-ink,#10181b)"
                   : "text-ink"
               }`}
               onClick={() => void goHome()}
