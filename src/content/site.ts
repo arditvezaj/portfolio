@@ -341,9 +341,9 @@ const mobileApps: Source<Site["mobileApps"]> = [
     icon: { src: "/projects/arma-fix/icon.png" },
     tagline: l("Mobile side of a client platform", "Pjesa mobile e një platforme për klient", "Mobile Seite einer Kundenplattform"),
     summary: l(
-      "The app of a platform I built for Arma-Fix AG, which ties reinforcement on Swiss building sites. Crews see their sites and photograph the signed reports, and the office has them right away. In January 2027 I redesigned it as version 2, in German, English and French.",
-      "Aplikacioni i një platforme që e ndërtova për Arma-Fix AG, që vendos armaturë në objekte në Zvicër. Ekipet shohin objektet e tyre dhe fotografojnë raportet e nënshkruara, dhe zyra i ka menjëherë. Në janar 2027 e ridizajnova si versionin 2, në gjermanisht, anglisht dhe frëngjisht.",
-      "Die App einer Plattform, die ich für die Arma-Fix AG gebaut habe, die auf Schweizer Baustellen Bewehrung verlegt. Die Teams sehen ihre Baustellen und fotografieren die unterschriebenen Rapporte, das Büro hat sie sofort. Im Januar 2027 habe ich sie als Version 2 neu gestaltet, auf Deutsch, Englisch und Französisch.",
+      "The app of a platform I built for Armafix Group AG, which ties reinforcement on Swiss building sites. Crews see their sites and photograph the signed reports, and the office has them right away. In January 2027 I redesigned it as version 2, in German, English and French.",
+      "Aplikacioni i një platforme që e ndërtova për Armafix Group AG, që vendos armaturë në objekte në Zvicër. Ekipet shohin objektet e tyre dhe fotografojnë raportet e nënshkruara, dhe zyra i ka menjëherë. Në janar 2027 e ridizajnova si versionin 2, në gjermanisht, anglisht dhe frëngjisht.",
+      "Die App einer Plattform, die ich für die Armafix Group AG gebaut habe, die auf Schweizer Baustellen Bewehrung verlegt. Die Teams sehen ihre Baustellen und fotografieren die unterschriebenen Rapporte, das Büro hat sie sofort. Im Januar 2027 habe ich sie als Version 2 neu gestaltet, auf Deutsch, Englisch und Französisch.",
     ),
     role: l(
       "Full-Stack & Mobile Engineer, May 2024 to February 2025, redesign in January 2027",
@@ -1003,9 +1003,9 @@ const caseStudies: Source<Site["caseStudies"]> = [
     id: "arma-fix",
     name: l("Arma-Fix platform", "Platforma Arma-Fix", "Arma-Fix-Plattform"),
     context: l(
-      "Client work, Arma-Fix AG, Switzerland, 2024 to 2025, redesigned in 2027",
-      "Punë për klient, Arma-Fix AG, Zvicër, 2024 deri 2025, ridizajnuar në 2027",
-      "Kundenauftrag, Arma-Fix AG, Schweiz, 2024 bis 2025, neu gestaltet 2027",
+      "Client work, Armafix Group AG, Switzerland, 2024 to 2025, redesigned in 2027",
+      "Punë për klient, Armafix Group AG, Zvicër, 2024 deri 2025, ridizajnuar në 2027",
+      "Kundenauftrag, Armafix Group AG, Schweiz, 2024 bis 2025, neu gestaltet 2027",
     ),
     cover: { web: armaPicture("web-overview"), app: armaPicture("cover") },
     appId: "arma-fix",
@@ -1279,7 +1279,7 @@ const jobs: Source<Site["jobs"]> = [
     moreTech: ["RTK Query", "Tailwind CSS"],
   },
   {
-    company: "Arma-Fix AG",
+    company: "Armafix Group AG",
     role: "Full-Stack & Mobile Engineer",
     place: l("Switzerland", "Zvicër", "Schweiz"),
     start: "2024-05",
@@ -1409,9 +1409,9 @@ const prizren = l(
 const about: Source<Site["about"]> = {
   text: [
     l(
-      "I started in 2021 as a frontend developer at Distance Academia. Mobile came next, at Rockapps, and then the backend: at Arma-Fix I worked on the app, the dashboard and the API of the same platform.",
-      "Fillova në vitin 2021 si zhvillues frontend te Distance Academia. Pastaj erdhi mobile, te Rockapps, dhe më vonë backend-i: te Arma-Fix punova në aplikacionin, panelin dhe API-në e së njëjtës platformë.",
-      "Ich habe 2021 als Frontend-Entwickler bei Distance Academia angefangen. Danach kam bei Rockapps Mobile dazu und später das Backend: Bei Arma-Fix habe ich an App, Dashboard und API derselben Plattform gearbeitet.",
+      "I started in 2021 as a frontend developer at Distance Academia. Mobile came next, at Rockapps, and then the backend: at Armafix I worked on the app, the dashboard and the API of the same platform.",
+      "Fillova në vitin 2021 si zhvillues frontend te Distance Academia. Pastaj erdhi mobile, te Rockapps, dhe më vonë backend-i: te Armafix punova në aplikacionin, panelin dhe API-në e së njëjtës platformë.",
+      "Ich habe 2021 als Frontend-Entwickler bei Distance Academia angefangen. Danach kam bei Rockapps Mobile dazu und später das Backend: Bei Armafix habe ich an App, Dashboard und API derselben Plattform gearbeitet.",
     ),
     l(
       "I focus on clean architecture, performance and code that stays easy to maintain. I use AI tools to work faster, improve code quality and debug.",
