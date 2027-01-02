@@ -40,7 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# never commit the original CV (it contains a phone number)
-ArditVezaj_CV.pdf
+# never commit original CV files
 *.original.pdf
 .DS_Store
