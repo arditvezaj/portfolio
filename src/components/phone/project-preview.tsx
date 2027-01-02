@@ -138,6 +138,8 @@ function ScreensPreview({ app, preview }: { app: MobileApp; preview: PreviewOf<"
   const scroller = useRef<HTMLDivElement>(null);
   /** Where each screen was scrolled to, so going back returns to the same place. */
   const places = useRef<Record<string, number>>({});
+  /** The screens that led to this one. */
+  const trail = useRef<string[]>([]);
   const moved = useRef(false);
   const screen = preview.screens.find((item) => item.id === current) ?? preview.screens[0];
   const { top = 0, bottom = 0, height } = screen;
@@ -160,14 +162,22 @@ function ScreensPreview({ app, preview }: { app: MobileApp; preview: PreviewOf<"
   // The next pictures load ahead, so a tap never shows an empty screen.
   const next = preview.screens.filter((item) => screen.hotspots.some((spot) => spot.to === item.id));
 
-  const open = (id: string) => {
+  const open = (to: string) => {
+    const steps = trail.current;
+    const id = to === "back" ? (steps.at(-1) ?? preview.start) : to;
     places.current[current] = scroller.current?.scrollTop ?? 0;
     moved.current = true;
+    // Returning to a screen on the way here goes back to it instead of adding it again.
+    const before = steps.lastIndexOf(id);
+    trail.current = before === -1 ? [...steps, current] : steps.slice(0, before);
     setCurrent(id);
   };
 
   return (
-    <div className="h-full md:pt-[54px]" style={{ background: preview.background }}>
+    <div
+      className={`h-full md:pt-[54px] ${screen.dark ? "dark-screen" : ""}`}
+      style={screen.dark ? undefined : { background: preview.background }}
+    >
       <div
         ref={area}
         className="screens"

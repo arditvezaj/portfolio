@@ -8,7 +8,7 @@ export type Content = Site & { locale: Locale; ui: Ui };
 const isTranslations = (value: object): value is Translations =>
   locales.every((locale) => locale in value);
 
-/** Replaces every { en, sq, de } with the text of one language. */
+/** Replaces every { en, sq, de } with the text or number of one language. */
 function pick<T>(value: Source<T>, locale: Locale): T {
   if (Array.isArray(value)) return value.map((item) => pick(item, locale)) as T;
   if (typeof value !== "object" || value === null) return value as T;

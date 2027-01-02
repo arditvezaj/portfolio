@@ -8,8 +8,9 @@
  * - Something still missing? Import `todo` from ./types and write `todo("...")`.
  *   It shows on the site as a dashed placeholder.
  *
- * Labels of buttons and headings are in ui.ts.
+ * Labels of buttons and headings are in ui.ts, the screens of the Arma-Fix app in arma-fix.ts.
  */
+import { armaPicture, armaScreens } from "./arma-fix";
 import type { Site, Source } from "./types";
 
 const l = (en: string, sq: string, de: string) => ({ en, sq, de });
@@ -28,34 +29,6 @@ const dashboardCode = l("Dashboard code", "Kodi i panelit", "Code des Dashboards
 const openSite = l("Open the site", "Hape faqen", "Website öffnen");
 const code = l("Code", "Kodi", "Code");
 const overview = l("Overview", "Përmbledhja", "Übersicht");
-const back = l("Back", "Kthehu", "Zurück");
-
-/** Invented names on the Arma-Fix screenshots, and the parts its screens share. */
-const armaCompanies = [
-  "Nordhang Bau AG",
-  "Seeblick Hochbau",
-  "Steinfeld Tiefbau",
-  "Brückenwerk GmbH",
-  "Alpgrund Immobilien",
-  "Rhein Montage",
-];
-const armaWorkers = [
-  "Muster Hans",
-  "Beispiel Luca",
-  "Probst Nina",
-  "Modell Arben",
-  "Vorlage Marco",
-  "Testmann Erik",
-  "Fiktiv Samuel",
-  "Demo Petra",
-];
-const armaBack = { x: 12, y: 2, w: 48, h: 48 };
-const armaTabs = (y: number) => [
-  { label: l("Sites tab", "Skeda Objektet", "Tab Objekte"), to: "home", x: 0, y, w: 98, h: 76 },
-  { label: l("Staff tab", "Skeda Stafi", "Tab Mitarbeiter"), to: "staff", x: 98, y, w: 98, h: 76 },
-  { label: l("Profile tab", "Skeda Profili", "Tab Profil"), to: "profile", x: 197, y, w: 98, h: 76 },
-  { label: l("Info tab", "Skeda Info", "Tab Info"), to: "info", x: 295, y, w: 98, h: 76 },
-];
 
 const person: Source<Site["person"]> = {
   name: "Ardit Vezaj",
@@ -368,230 +341,27 @@ const mobileApps: Source<Site["mobileApps"]> = [
     icon: { src: "/projects/arma-fix/icon.png" },
     tagline: l("Mobile side of a client platform", "Pjesa mobile e një platforme për klient", "Mobile Seite einer Kundenplattform"),
     summary: l(
-      "The mobile app of a full-stack platform I developed and maintained for Arma-Fix AG in Switzerland, sharing one NestJS backend with a web dashboard.",
-      "Aplikacioni mobil i një platforme full-stack që e zhvillova dhe e mirëmbajta për Arma-Fix AG në Zvicër, me një backend NestJS të përbashkët me panelin web.",
-      "Die mobile App einer Full-Stack-Plattform, die ich für die Arma-Fix AG in der Schweiz entwickelt und gewartet habe. Sie teilt sich ein NestJS-Backend mit einem Web-Dashboard.",
+      "The app of a platform I built for Arma-Fix AG, which ties reinforcement on Swiss building sites. Crews see their sites and photograph the signed reports, and the office has them right away. In January 2027 I redesigned it as version 2, in German, English and French.",
+      "Aplikacioni i një platforme që e ndërtova për Arma-Fix AG, që vendos armaturë në objekte në Zvicër. Ekipet shohin objektet e tyre dhe fotografojnë raportet e nënshkruara, dhe zyra i ka menjëherë. Në janar 2027 e ridizajnova si versionin 2, në gjermanisht, anglisht dhe frëngjisht.",
+      "Die App einer Plattform, die ich für die Arma-Fix AG gebaut habe, die auf Schweizer Baustellen Bewehrung verlegt. Die Teams sehen ihre Baustellen und fotografieren die unterschriebenen Rapporte, das Büro hat sie sofort. Im Januar 2027 habe ich sie als Version 2 neu gestaltet, auf Deutsch, Englisch und Französisch.",
     ),
     role: l(
-      "Full-Stack & Mobile Engineer, May 2024 to February 2025",
-      "Full-Stack & Mobile Engineer, maj 2024 deri shkurt 2025",
-      "Full-Stack & Mobile Engineer, Mai 2024 bis Februar 2025",
+      "Full-Stack & Mobile Engineer, May 2024 to February 2025, redesign in January 2027",
+      "Full-Stack & Mobile Engineer, maj 2024 deri shkurt 2025, ridizajnimi në janar 2027",
+      "Full-Stack & Mobile Engineer, Mai 2024 bis Februar 2025, Neugestaltung im Januar 2027",
     ),
-    tech: ["React Native", "Expo", "Next.js", "NestJS", "PostgreSQL"],
+    tech: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "React Hook Form", "Zod"],
     links: [{ label: l("Company site", "Faqja e kompanisë", "Website der Firma"), href: "https://armafix.ch" }],
     previewNote: l(
       "Real screens from the app, filled with invented companies, sites and people. Scroll and tap through them. The app belongs to the client, so the running version isn't published here.",
-      "Ekrane të vërteta nga aplikacioni, me kompani, objekte dhe njerëz të shpikur. Lëviz dhe prek nëpër to. Aplikacioni i takon klientit, prandaj versioni që punon nuk publikohet këtu.",
+      "Ekrane të vërteta nga aplikacioni, në anglisht, me kompani, objekte dhe njerëz të shpikur. Lëviz dhe prek nëpër to. Aplikacioni i takon klientit, prandaj versioni që punon nuk publikohet këtu.",
       "Echte Bildschirme der App mit erfundenen Firmen, Baustellen und Personen. Scrollen und tippen Sie sich durch. Die App gehört dem Kunden, daher ist die laufende Version hier nicht veröffentlicht.",
     ),
     preview: {
       kind: "screens",
       start: "home",
-      background: "#f2f2f2",
-      screens: [
-        {
-          id: "home",
-          src: "/projects/arma-fix/app-home.webp",
-          alt: l(
-            "List of construction companies with the number of sites of each",
-            "Lista e kompanive të ndërtimit me numrin e objekteve të secilës",
-            "Liste der Bauunternehmen mit der Anzahl ihrer Objekte",
-          ),
-          height: 879,
-          top: 113,
-          bottom: 100,
-          hotspots: [
-            { label: "Nordhang Bau AG", to: "sites-1", x: 20, y: 128, w: 353, h: 94 },
-            { label: "Seeblick Hochbau", to: "sites-2", x: 20, y: 237, w: 353, h: 94 },
-            { label: "Steinfeld Tiefbau", to: "sites-3", x: 20, y: 346, w: 353, h: 94 },
-            { label: "Brückenwerk GmbH", to: "sites-4", x: 20, y: 455, w: 353, h: 94 },
-            { label: "Alpgrund Immobilien", to: "sites-5", x: 20, y: 564, w: 353, h: 94 },
-            { label: "Rhein Montage", to: "sites-6", x: 20, y: 673, w: 353, h: 94 },
-            ...armaTabs(785),
-          ],
-        },
-        {
-          id: "site",
-          src: "/projects/arma-fix/app-site.webp",
-          alt: l(
-            "Details of a building site and its daily reports",
-            "Detajet e një objekti dhe raportet ditore",
-            "Details einer Baustelle mit ihren Tagesrapporten",
-          ),
-          height: 914,
-          top: 274,
-          hotspots: [
-            { label: "Tagesrapport 14", to: "report", x: 20, y: 284, w: 353, h: 70 },
-            { label: "Lieferschein 221", to: "delivery", x: 20, y: 524, w: 353, h: 70 },
-            { label: l("Add a file", "Shto skedar", "Datei hinzufügen"), to: "add-file", x: 328, y: 186, w: 42, h: 46 },
-            { label: back, to: "sites-1", x: 20, y: 5, w: 35, h: 45 },
-          ],
-        },
-        {
-          id: "add-file",
-          src: "/projects/arma-fix/app-add-file.webp",
-          alt: l(
-            "Choice of what to add to the site: steel list, extra work report or photo",
-            "Zgjedhja se çfarë i shtohet objektit: listë hekuri, raport ose foto",
-            "Auswahl, was zur Baustelle hinzugefügt wird: Eisenliste, Regierapport oder Foto",
-          ),
-          height: 798,
-          hotspots: [
-            { label: l("Close", "Mbyll", "Schließen"), to: "site", x: 323, y: 281, w: 24, h: 27 },
-          ],
-        },
-        {
-          id: "report",
-          src: "/projects/arma-fix/app-report.webp",
-          alt: l(
-            "A signed daily report with the hours of each worker",
-            "Raport ditor i nënshkruar me orët e secilit punëtor",
-            "Unterschriebener Tagesrapport mit den Stunden aller Arbeiter",
-          ),
-          height: 798,
-          hotspots: [
-            { label: l("Close", "Mbyll", "Schließen"), to: "site", x: 337, y: 86, w: 24, h: 27 },
-          ],
-        },
-        {
-          id: "delivery",
-          src: "/projects/arma-fix/app-delivery.webp",
-          alt: l(
-            "A signed delivery note for steel",
-            "Fletëdërgesë e nënshkruar për hekur",
-            "Unterschriebener Lieferschein für Stahl",
-          ),
-          height: 798,
-          hotspots: [
-            { label: l("Close", "Mbyll", "Schließen"), to: "site", x: 337, y: 86, w: 24, h: 27 },
-          ],
-        },
-        {
-          id: "staff",
-          src: "/projects/arma-fix/app-staff.webp",
-          alt: l(
-            "The team as cards with photo, birthday and phone number",
-            "Ekipi si kartela me foto, ditëlindje dhe telefon",
-            "Das Team als Karten mit Foto, Geburtstag und Telefonnummer",
-          ),
-          height: 1212,
-          top: 132,
-          bottom: 100,
-          hotspots: [
-            { label: "Muster Hans", to: "worker-1", x: 18, y: 140, w: 168, h: 229 },
-            { label: "Beispiel Luca", to: "worker-2", x: 202, y: 140, w: 168, h: 229 },
-            { label: "Probst Nina", to: "worker-3", x: 18, y: 385, w: 168, h: 229 },
-            { label: "Modell Arben", to: "worker-4", x: 202, y: 385, w: 168, h: 229 },
-            { label: "Vorlage Marco", to: "worker-5", x: 18, y: 630, w: 168, h: 229 },
-            { label: "Testmann Erik", to: "worker-6", x: 202, y: 630, w: 168, h: 229 },
-            { label: "Fiktiv Samuel", to: "worker-7", x: 18, y: 875, w: 168, h: 229 },
-            { label: "Demo Petra", to: "worker-8", x: 202, y: 875, w: 168, h: 229 },
-            { label: l("Add a worker", "Shto punëtor", "Mitarbeiter hinzufügen"), to: "form-1", x: 317, y: 75, w: 41, h: 37 },
-            ...armaTabs(1118),
-          ],
-        },
-        {
-          id: "profile",
-          src: "/projects/arma-fix/app-profile.webp",
-          alt: l(
-            "Profile of the signed-in person",
-            "Profili i personit të kyçur",
-            "Profil der angemeldeten Person",
-          ),
-          height: 814,
-          top: 65,
-          bottom: 100,
-          hotspots: [
-            ...armaTabs(720),
-          ],
-        },
-        {
-          id: "info",
-          src: "/projects/arma-fix/app-info.webp",
-          alt: l(
-            "Contact details of the company",
-            "Kontaktet e kompanisë",
-            "Kontaktdaten der Firma",
-          ),
-          height: 798,
-          hotspots: [
-            ...armaTabs(704),
-          ],
-        },
-        {
-          id: "form-1",
-          src: "/projects/arma-fix/app-form-1.webp",
-          alt: l(
-            "New worker, step 1: personal details",
-            "Punëtor i ri, hapi 1: të dhënat personale",
-            "Neuer Mitarbeiter, Schritt 1: Angaben zur Person",
-          ),
-          height: 798,
-          hotspots: [
-            { label: l("Next", "Vazhdo", "Weiter"), to: "form-2", x: 280, y: 758, w: 97, h: 40 },
-            { label: l("Cancel", "Anulo", "Abbrechen"), to: "staff", x: 16, y: 758, w: 97, h: 40 },
-          ],
-        },
-        {
-          id: "form-2",
-          src: "/projects/arma-fix/app-form-2.webp",
-          alt: l(
-            "New worker, step 2: residence permit and wage",
-            "Punëtor i ri, hapi 2: leja e qëndrimit dhe paga",
-            "Neuer Mitarbeiter, Schritt 2: Aufenthaltsbewilligung und Lohn",
-          ),
-          height: 798,
-          hotspots: [
-            { label: l("Next", "Vazhdo", "Weiter"), to: "form-3", x: 280, y: 758, w: 97, h: 40 },
-            { label: back, to: "form-1", x: 16, y: 758, w: 97, h: 40 },
-          ],
-        },
-        {
-          id: "form-3",
-          src: "/projects/arma-fix/app-form-3.webp",
-          alt: l(
-            "New worker, step 3: photos and documents",
-            "Punëtor i ri, hapi 3: fotot dhe dokumentet",
-            "Neuer Mitarbeiter, Schritt 3: Fotos und Dokumente",
-          ),
-          height: 798,
-          hotspots: [
-            { label: l("Next", "Vazhdo", "Weiter"), to: "form-4", x: 280, y: 758, w: 97, h: 40 },
-            { label: back, to: "form-2", x: 16, y: 758, w: 97, h: 40 },
-          ],
-        },
-        {
-          id: "form-4",
-          src: "/projects/arma-fix/app-form-4.webp",
-          alt: l(
-            "New worker, step 4: safety rules to accept",
-            "Punëtor i ri, hapi 4: rregullat e sigurisë",
-            "Neuer Mitarbeiter, Schritt 4: Sicherheitsregeln akzeptieren",
-          ),
-          height: 798,
-          hotspots: [
-            { label: l("Confirm", "Konfirmo", "Bestätigen"), to: "staff", x: 257, y: 758, w: 120, h: 40 },
-            { label: back, to: "form-3", x: 16, y: 758, w: 97, h: 40 },
-          ],
-        },
-        ...armaCompanies.map((name, index) => ({
-          id: `sites-${index + 1}`,
-          src: `/projects/arma-fix/app-sites-${index + 1}.webp`,
-          alt: l(`Building sites of ${name}`, `Objektet e kompanisë ${name}`, `Baustellen von ${name}`),
-          height: 798,
-          hotspots: [
-            ...(index === 0 ? [{ label: "Wohnhaus Musterweg", to: "site", x: 20, y: 128, w: 353, h: 97 }] : []),
-            { label: back, to: "home", ...armaBack },
-          ],
-        })),
-        ...armaWorkers.map((name, index) => ({
-          id: `worker-${index + 1}`,
-          src: `/projects/arma-fix/app-worker-${index + 1}.webp`,
-          alt: l(`Details and documents of ${name}`, `Të dhënat dhe dokumentet: ${name}`, `Angaben und Dokumente: ${name}`),
-          height: 798,
-          hotspots: [{ label: back, to: "staff", ...armaBack }],
-        })),
-      ],
+      background: "#edf0ef",
+      screens: armaScreens,
     },
   },
 ];
@@ -663,20 +433,20 @@ const webApps: Source<Site["webApps"]> = [
     icon: "/projects/arma-fix/icon.png",
     name: "Arma-Fix",
     summary: l(
-      "The office side of the Arma-Fix platform. Staff manage client companies, their construction sites and the workers on each one, and open the reports and delivery notes that the crews photograph with the app.",
-      "Ana e zyrës e platformës Arma-Fix. Stafi menaxhon kompanitë kliente, objektet e tyre dhe punëtorët në secilin objekt, dhe hap raportet e fletëdërgesat që ekipet i fotografojnë me aplikacion.",
-      "Die Büroseite der Arma-Fix-Plattform. Das Büro verwaltet Auftraggeber, ihre Baustellen und die Mitarbeiter vor Ort und öffnet die Rapporte und Lieferscheine, die die Teams mit der App fotografieren.",
+      "The office side of the Arma-Fix platform. It opens with the construction periods of all sites and what needs attention: a site past its end date or a permit about to expire. Reports arrive as soon as a crew photographs them. Redesigned as version 2 in January 2027.",
+      "Ana e zyrës e platformës Arma-Fix. Hapet me kohën e ndërtimit të të gjitha objekteve dhe me atë që kërkon vëmendje: një objekt që e ka kaluar afatin ose një leje që skadon së shpejti. Raportet arrijnë sapo ekipi i fotografon. E ridizajnuar si versioni 2 në janar 2027.",
+      "Die Büroseite der Arma-Fix-Plattform. Sie beginnt mit den Bauzeiten aller Baustellen und dem, was Aufmerksamkeit braucht: eine überfällige Baustelle oder ein Ausweis, der bald abläuft. Rapporte sind da, sobald ein Team sie fotografiert. Im Januar 2027 als Version 2 neu gestaltet.",
     ),
     role: l(
-      "Full-Stack & Mobile Engineer, May 2024 to February 2025",
-      "Full-Stack & Mobile Engineer, maj 2024 deri shkurt 2025",
-      "Full-Stack & Mobile Engineer, Mai 2024 bis Februar 2025",
+      "Full-Stack & Mobile Engineer, May 2024 to February 2025, redesign in January 2027",
+      "Full-Stack & Mobile Engineer, maj 2024 deri shkurt 2025, ridizajnimi në janar 2027",
+      "Full-Stack & Mobile Engineer, Mai 2024 bis Februar 2025, Neugestaltung im Januar 2027",
     ),
-    tech: ["Next.js", "TypeScript", "Redux Toolkit", "RTK Query", "Radix UI", "Zod", "Tailwind CSS"],
+    tech: ["Next.js", "TypeScript", "Redux Toolkit", "RTK Query", "Radix UI", "React Hook Form", "Zod", "Tailwind CSS"],
     links: [{ label: l("Company site", "Faqja e kompanisë", "Website der Firma"), href: "https://armafix.ch" }],
     previewNote: l(
-      "Real pages, in German, filled with invented companies, sites and people. The dashboard belongs to the client, so the running version isn't published here.",
-      "Faqe të vërteta, në gjermanisht, me kompani, objekte dhe njerëz të shpikur. Paneli i takon klientit, prandaj versioni që punon nuk publikohet këtu.",
+      "Real pages filled with invented companies, sites and people. The dashboard belongs to the client, so the running version isn't published here.",
+      "Faqe të vërteta, në anglisht, me kompani, objekte dhe njerëz të shpikur. Paneli i takon klientit, prandaj versioni që punon nuk publikohet këtu.",
       "Echte Seiten mit erfundenen Firmen, Baustellen und Personen. Das Dashboard gehört dem Kunden, daher ist die laufende Version hier nicht veröffentlicht.",
     ),
     preview: {
@@ -684,57 +454,66 @@ const webApps: Source<Site["webApps"]> = [
       address: "Arma-Fix",
       pages: [
         {
-          label: l("Sites", "Objektet", "Baustellen"),
-          src: "/projects/arma-fix/web-sites.webp",
+          label: l("Overview", "Përmbledhja", "Übersicht"),
+          src: armaPicture("web-overview"),
           alt: l(
-            "Construction sites of one company with start date, end date and status",
-            "Objektet e një kompanie me datë fillimi, datë mbarimi dhe status",
-            "Baustellen einer Firma mit Beginn, Ende und Status",
+            "Calendar of all active sites with today marked, sites past their end date in red",
+            "Kalendari i të gjitha objekteve aktive me ditën e sotme të shënuar, objektet me afat të kaluar në të kuqe",
+            "Kalender aller aktuellen Baustellen mit dem heutigen Tag, überfällige in Rot",
+          ),
+        },
+        {
+          label: l("Sites", "Objektet", "Baustellen"),
+          src: armaPicture("web-sites"),
+          alt: l(
+            "Building sites with status, construction period and number of files",
+            "Objektet me statusin, kohën e ndërtimit dhe numrin e skedarëve",
+            "Baustellen mit Status, Bauzeit und Anzahl der Dateien",
           ),
         },
         {
           label: l("One site", "Një objekt", "Eine Baustelle"),
-          src: "/projects/arma-fix/web-site.webp",
+          src: armaPicture("web-site"),
           alt: l(
-            "One construction site with its details, its workers and a list of reports and delivery notes",
-            "Një objekt me të dhënat, punëtorët dhe listën e raporteve e fletëdërgesave",
-            "Eine Baustelle mit Angaben, Mitarbeitern und einer Liste der Rapporte und Lieferscheine",
+            "One site with its construction period, the photographed reports by day, the foreman and the crew",
+            "Një objekt me kohën e ndërtimit, raportet e fotografuara sipas ditëve, përgjegjësin dhe ekipin",
+            "Eine Baustelle mit Bauzeit, fotografierten Rapporten nach Tagen, Polier und Gruppe",
           ),
         },
         {
           label: l("A report", "Një raport", "Ein Rapport"),
-          src: "/projects/arma-fix/web-report.webp",
+          src: armaPicture("web-report"),
           alt: l(
-            "A signed daily report with hours per worker and a download button",
-            "Një raport ditor i nënshkruar me orët e punëtorëve dhe butonin për shkarkim",
-            "Ein unterschriebener Tagesrapport mit Stunden pro Person und Download-Button",
+            "A signed rebar schedule, opened over the page",
+            "Një listë hekuri e nënshkruar, e hapur mbi faqe",
+            "Eine unterschriebene Eisenliste, über der Seite geöffnet",
           ),
         },
         {
-          label: l("Staff", "Stafi", "Mitarbeiter"),
-          src: "/projects/arma-fix/web-staff.webp",
+          label: l("Employees", "Punëtorët", "Mitarbeiter"),
+          src: armaPicture("web-staff"),
           alt: l(
-            "Staff list with photo, email, phone, date of birth and role",
-            "Lista e stafit me foto, email, telefon, datëlindje dhe rol",
-            "Mitarbeiterliste mit Foto, E-Mail, Telefon, Geburtsdatum und Rolle",
+            "Employees with phone number, permit and documents, expiring permits marked",
+            "Punëtorët me telefon, leje dhe dokumente, lejet që skadojnë janë të shënuara",
+            "Mitarbeiter mit Telefon, Ausweis und Unterlagen, ablaufende Ausweise markiert",
           ),
         },
         {
-          label: l("One worker", "Një punëtor", "Eine Person"),
-          src: "/projects/arma-fix/web-worker.webp",
+          label: l("One person", "Një punëtor", "Eine Person"),
+          src: armaPicture("web-worker"),
           alt: l(
-            "One worker with photo, contact details and buttons for the ID documents",
-            "Një punëtor me foto, kontakte dhe butona për dokumentet e identitetit",
-            "Eine Person mit Foto, Kontaktdaten und Schaltflächen für die Ausweise",
+            "One person with their details, sites and documents",
+            "Një punëtor me të dhënat, objektet dhe dokumentet",
+            "Eine Person mit Angaben, Baustellen und Unterlagen",
           ),
         },
         {
-          label: l("Companies", "Kompanitë", "Firmen"),
-          src: "/projects/arma-fix/web-companies.webp",
+          label: l("Companies", "Kompanitë", "Unternehmen"),
+          src: armaPicture("web-companies"),
           alt: l(
-            "List of client companies with their logos and a search field",
-            "Lista e kompanive kliente me logot e tyre dhe fushë kërkimi",
-            "Liste der Auftraggeber mit Logos und Suchfeld",
+            "Companies with logo and number of sites",
+            "Kompanitë me logo dhe numrin e objekteve",
+            "Unternehmen mit Logo und Anzahl der Baustellen",
           ),
         },
       ],
@@ -1224,11 +1003,11 @@ const caseStudies: Source<Site["caseStudies"]> = [
     id: "arma-fix",
     name: l("Arma-Fix platform", "Platforma Arma-Fix", "Arma-Fix-Plattform"),
     context: l(
-      "Client work, Arma-Fix AG, Switzerland, 2024 to 2025",
-      "Punë për klient, Arma-Fix AG, Zvicër, 2024 deri 2025",
-      "Kundenauftrag, Arma-Fix AG, Schweiz, 2024 bis 2025",
+      "Client work, Arma-Fix AG, Switzerland, 2024 to 2025, redesigned in 2027",
+      "Punë për klient, Arma-Fix AG, Zvicër, 2024 deri 2025, ridizajnuar në 2027",
+      "Kundenauftrag, Arma-Fix AG, Schweiz, 2024 bis 2025, neu gestaltet 2027",
     ),
-    cover: { web: "/projects/arma-fix/web-site.webp", app: "/projects/arma-fix/app-home.webp" },
+    cover: { web: armaPicture("web-overview"), app: armaPicture("cover") },
     appId: "arma-fix",
     problem: l(
       "One product had to work as a phone app and as a web dashboard, on top of the same data.",
@@ -1263,6 +1042,14 @@ const caseStudies: Source<Site["caseStudies"]> = [
           "Mobile, web and backend share one language, with Redux Toolkit and RTK Query on the client side.",
           "Mobile, web dhe backend ndajnë një gjuhë, me Redux Toolkit dhe RTK Query në anën e klientit.",
           "Mobile, Web und Backend teilen sich eine Sprache, mit Redux Toolkit und RTK Query auf der Client-Seite.",
+        ),
+      },
+      {
+        title: l("Time is the main picture", "Koha është pamja kryesore", "Die Zeit im Mittelpunkt"),
+        text: l(
+          "The redesign draws every site as a bar for its construction period, the same in the app and the dashboard. What is late or about to expire stands out, the rest stays quiet.",
+          "Ridizajni e paraqet çdo objekt si shirit të kohës së ndërtimit, njësoj në aplikacion dhe në panel. Ajo që vonohet ose skadon së shpejti bie në sy, pjesa tjetër mbetet e qetë.",
+          "Die Neugestaltung zeigt jede Baustelle als Balken ihrer Bauzeit, in App und Dashboard gleich. Was überfällig ist oder bald abläuft, fällt auf, der Rest bleibt ruhig.",
         ),
       },
     ],

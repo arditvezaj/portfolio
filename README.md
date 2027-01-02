@@ -134,7 +134,7 @@ public/
   cv/           CV for the download button
 ```
 
-The screenshots show sample data, not real customers or reports. The companies, sites and people on the Arma-Fix screens are invented.
+The screenshots show sample data, not real customers or reports. The companies, sites and people on the Arma-Fix screens are invented. Those screens come in English and German, in `public/projects/arma-fix/en` and `de`, and `src/content/arma-fix.ts` says where a tap leads.
 
 ## Deploy to Vercel
 
